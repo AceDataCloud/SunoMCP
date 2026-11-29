@@ -92,6 +92,7 @@ class SunoClient:
             status_code=status,
             task_id=body.get("task_id"),
             trace_id=body.get("trace_id"),
+            retryable=error_obj.get("retryable"),
         )
 
     async def request(
@@ -201,8 +202,13 @@ class SunoClient:
         logger.info(f"⏱️ Getting timing for audio: {kwargs.get('audio_id', '')}")
         return await self.request("/suno/timing", kwargs)
 
-    async def check_audio_availability(self, audio_id: str) -> dict[str, Any]:
-        return await self.request("/suno/availability", {"audio_id": audio_id})
+    async def check_audio_availability(
+        self, audio_id: str | None = None, persona_id: str | None = None
+    ) -> dict[str, Any]:
+        if (audio_id is None) == (persona_id is None):
+            raise ValueError("Send exactly one of audio_id or persona_id")
+        payload = {"audio_id": audio_id} if audio_id is not None else {"persona_id": persona_id}
+        return await self.request("/suno/availability", payload)
 
     async def get_vox(self, **kwargs: Any) -> dict[str, Any]:
         """Extract vocals from a song."""

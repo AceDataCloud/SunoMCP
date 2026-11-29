@@ -14,29 +14,43 @@ from tools.media_tools import suno_extract_vocals, suno_get_mp3
 
 class TestAudioAvailabilityTool:
     @pytest.mark.asyncio
-    async def test_schema_and_dispatch(self, mock_availability_response):
+    @pytest.mark.parametrize("id_field", ["audio_id", "persona_id"])
+    async def test_schema_and_dispatch(self, mock_availability_response, id_field):
         tool = next(
             tool for tool in await mcp.list_tools() if tool.name == "suno_check_audio_availability"
         )
         schema = tool.inputSchema
-        assert schema["required"] == ["audio_id"]
-        assert set(schema["properties"]) == {"audio_id"}
-        assert schema["properties"]["audio_id"]["type"] == "string"
-        assert schema["properties"]["audio_id"]["format"] == "uuid"
+        assert not schema.get("required")
+        assert set(schema["properties"]) == {"audio_id", "persona_id"}
+        for field in ("audio_id", "persona_id"):
+            assert {"type": "string", "format": "uuid"} in schema["properties"][field]["anyOf"]
         audio_id = mock_availability_response["data"]["id"]
         with patch(
             "tools.media_tools.client.check_audio_availability",
             new=AsyncMock(return_value=mock_availability_response),
         ) as request:
-            result = await mcp.call_tool("suno_check_audio_availability", {"audio_id": audio_id})
+            result = await mcp.call_tool("suno_check_audio_availability", {id_field: audio_id})
 
-        request.assert_awaited_once_with(audio_id=audio_id)
+        request.assert_awaited_once_with(**{id_field: audio_id})
         content, _ = result
         assert json.loads(content[0].text) == mock_availability_response
         assert "suno_check_audio_availability" in await suno_list_actions()
 
     @pytest.mark.asyncio
-    @pytest.mark.parametrize("arguments", [{}, {"audio_id": ""}, {"audio_id": "not-a-uuid"}])
+    @pytest.mark.parametrize(
+        "arguments",
+        [
+            {},
+            {"audio_id": None, "persona_id": None},
+            {"audio_id": ""},
+            {"audio_id": "not-a-uuid"},
+            {"persona_id": "not-a-uuid"},
+            {
+                "audio_id": "33333333-3333-4333-8333-333333333333",
+                "persona_id": "44444444-4444-4444-8444-444444444444",
+            },
+        ],
+    )
     async def test_rejects_invalid_audio_id_without_request(self, arguments):
         with (
             patch("tools.media_tools.client.check_audio_availability", new=AsyncMock()) as request,
@@ -44,6 +58,23 @@ class TestAudioAvailabilityTool:
         ):
             await mcp.call_tool("suno_check_audio_availability", arguments)
         request.assert_not_awaited()
+
+    @pytest.mark.asyncio
+    async def test_offline_private_persona_preserves_false(self, mock_availability_response):
+        response = dict(
+            mock_availability_response,
+            data={**mock_availability_response["data"], "available": False},
+        )
+        with patch(
+            "tools.media_tools.client.check_audio_availability",
+            new=AsyncMock(return_value=response),
+        ):
+            content, _ = await mcp.call_tool(
+                "suno_check_audio_availability", {"persona_id": response["data"]["id"]}
+            )
+        result = json.loads(content[0].text)
+        assert result == response
+        assert "mcp_async_submission" not in result
 
     @pytest.mark.asyncio
     async def test_unknown_availability_is_error_not_false(self, mock_availability_response):

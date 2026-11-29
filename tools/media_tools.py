@@ -64,12 +64,23 @@ async def suno_get_timing(
 @mcp.tool()
 async def suno_check_audio_availability(
     audio_id: Annotated[
-        UUID,
+        UUID | None,
         Field(description="Audio UUID from a completed Suno song's id, not the task_id."),
-    ],
+    ] = None,
+    persona_id: Annotated[
+        UUID | None,
+        Field(
+            description="Persona UUID; use the original application, caller and creation channel. Send exactly one ID."
+        ),
+    ] = None,
 ) -> str:
-    """Check current-channel audio availability synchronously; success only reports available=true, not a guarantee that later operations succeed. Unknown availability raises an error, never false. Requires an API token; currently costs no Credits."""
-    result = await client.check_audio_availability(audio_id=str(audio_id))
+    """Check audio or persona availability synchronously with exactly one ID. A private cloned persona can return available=false when its owning account is offline; unknown availability is an error. A positive check does not guarantee later processing. Requires an API token; currently costs no Credits."""
+    if (audio_id is None) == (persona_id is None):
+        raise ValueError("Send exactly one of audio_id or persona_id")
+    payload = (
+        {"audio_id": str(audio_id)} if audio_id is not None else {"persona_id": str(persona_id)}
+    )
+    result = await client.check_audio_availability(**payload)
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 

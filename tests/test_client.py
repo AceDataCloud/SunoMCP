@@ -106,8 +106,9 @@ class TestSunoClient:
         assert request.kwargs["json"] == {"audio_id": "audio-1", "async": True}
 
     @pytest.mark.asyncio
+    @pytest.mark.parametrize("id_field", ["audio_id", "persona_id"])
     async def test_availability_is_authenticated_and_synchronous(
-        self, client, mock_availability_response
+        self, client, mock_availability_response, id_field
     ):
         response = httpx.Response(200, json=mock_availability_response)
         with patch("httpx.AsyncClient") as mock_client:
@@ -116,19 +117,44 @@ class TestSunoClient:
             mock_client.return_value.__aenter__.return_value = mock_instance
 
             result = await client.check_audio_availability(
-                audio_id=mock_availability_response["data"]["id"]
+                **{id_field: mock_availability_response["data"]["id"]}
             )
 
         assert result == mock_availability_response
         mock_instance.post.assert_awaited_once_with(
             "https://api.test.com/suno/availability",
-            json={"audio_id": mock_availability_response["data"]["id"]},
+            json={id_field: mock_availability_response["data"]["id"]},
             headers=client._get_headers(),
             timeout=client.timeout,
         )
         assert (
             mock_instance.post.await_args.kwargs["headers"]["authorization"] == "Bearer test-token"
         )
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("retryable", [True, False, None])
+    async def test_error_retryability_is_preserved_without_automatic_resubmission(
+        self, client, retryable
+    ):
+        error = {"code": "suno_processing_unavailable", "message": "Processing unavailable"}
+        if retryable is not None:
+            error["retryable"] = retryable
+        response = httpx.Response(
+            500, json={"error": error, "task_id": "task-1", "trace_id": "trace-1"}
+        )
+        with patch("httpx.AsyncClient") as mock_client:
+            request = AsyncMock(return_value=response)
+            mock_client.return_value.__aenter__.return_value.post = request
+            with pytest.raises(SunoAPIError) as exc_info:
+                await client.generate_audio(action="generate", prompt="test")
+        assert exc_info.value.retryable is retryable
+        assert exc_info.value.task_id == "task-1"
+        assert exc_info.value.trace_id == "trace-1"
+        if retryable is None:
+            assert "retryable=" not in str(exc_info.value)
+        else:
+            assert f"retryable={str(retryable).lower()}" in str(exc_info.value)
+        request.assert_awaited_once()
 
     @pytest.mark.asyncio
     async def test_availability_unknown_preserves_error_and_identifiers(
