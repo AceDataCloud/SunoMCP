@@ -77,7 +77,7 @@ Search for `mcp-suno` (or `io.github.AceDataCloud/mcp-suno`) to locate the exact
 | `suno_cover_music` | Create a cover or remix version of an existing song in a different style. |
 | `suno_concat_music` | Concatenate extended song segments into a single complete audio file. |
 | `suno_generate_with_persona` | Generate music using a saved artist persona for consistent vocal style. |
-| `suno_remaster_music` | Remaster an existing song with a variation category. |
+| `suno_remaster_music` | Remaster a source audio ID; omit model and use normal variation by default. |
 | `suno_stems_music` | Separate a song into individual stems (vocals and instruments). |
 | `suno_replace_section` | Replace a specific time range in a song with new generated content. |
 | `suno_upload_extend` | Extend an uploaded audio (your own music) with new AI-generated content. |
@@ -336,6 +336,19 @@ For `suno_all_stems_music`, wait for successful terminal completion of the full 
 
 For covers, extensions and stem separation, use the returned audio `id` as `audio_id`. A downloadable audio file does **not** guarantee that its ID remains available for further processing.
 
+### Remaster a song
+
+Use `suno_remaster_music` with the source song's audio `id` as `audio_id`, not its
+`task_id`. Omit `model` for new remaster requests. `variation_category` defaults
+to `normal`; choose `subtle` or `high` only when a different intensity is wanted.
+Existing integrations can still pass their exact supported model ID.
+
+Keep the returned task ID and query it with `suno_get_task` until terminal
+completion. A successful remaster may omit `model` from its audio metadata;
+read the returned `id` and `audio_url` rather than inventing a model or treating
+that omission as failure. On timeout, query the original task instead of
+submitting another remaster. [Suno audio operation guide](https://platform.acedata.cloud/documents/suno-audios-integration?lang=en&utm_source=pypi&utm_medium=referral&utm_campaign=evergreen)
+
 ### Replace a song section
 
 1. Listen to the complete source song and use `suno_get_timing` to select full musical phrases. Supply its audio `id`, not its `task_id`, and keep `0 <= replace_section_start < replace_section_end <= source duration`.
@@ -417,6 +430,11 @@ Preserve the optional `error.retryable` value: `true` permits a later retry with
 | `chirp-v6`        | V6      | API-defined  | Current v6 model     |
 | `chirp-v6-wild`   | V6 Wild | API-defined  | v6 Wild model        |
 | `chirp-v6-mini`   | V6 Mini | API-defined  | v6 Mini model        |
+
+Use V6 for new integrations. Custom creation allows up to 5000 lyric characters,
+1000 style characters and 100 title characters; simple prompts allow 500.
+Existing integrations may retain their original public model IDs and rates.
+The configured `SUNO_DEFAULT_MODEL` is still honored when no model is supplied.
 
 **Vocal Gender Control**
 

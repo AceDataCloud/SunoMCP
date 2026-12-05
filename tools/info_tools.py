@@ -17,6 +17,9 @@ async def suno_list_models() -> str:
 Simple prompts allow up to 500 characters. Advanced creation allows up to
 5000 characters of lyrics, 1000 for style, and 100 for a title.
 For generate, duration is an optional target of 10 to 360 seconds.
+Existing integrations may keep their legacy model IDs and original rates;
+choose V6 for new integrations. Remaster uses the source audio ID: omit model
+for new requests, and use variation_category normal (default), subtle or high.
 """
 
 

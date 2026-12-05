@@ -68,7 +68,7 @@ Confirm the application's balance can cover your first request; any trial allowa
 | `suno_cover_music` | Create a cover or remix version of an existing song in a different style. |
 | `suno_concat_music` | Concatenate extended song segments into a single complete audio file. |
 | `suno_generate_with_persona` | Generate music using a saved artist persona for consistent vocal style. |
-| `suno_remaster_music` | Remaster an existing song with a variation category. |
+| `suno_remaster_music` | Remaster a source audio ID; omit model and use normal variation by default. |
 | `suno_stems_music` | Separate a song into individual stems (vocals and instruments). |
 | `suno_replace_section` | Replace a specific time range in a song with new generated content. |
 | `suno_upload_extend` | Extend an uploaded audio (your own music) with new AI-generated content. |

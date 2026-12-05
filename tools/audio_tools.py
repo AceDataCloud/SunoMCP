@@ -483,9 +483,9 @@ async def suno_remaster_music(
     variation_category: Annotated[
         VariationCategory,
         Field(
-            description="Required remaster variation intensity. Use 'high' for maximum variation, 'normal' for balanced, or 'subtle' for minimal changes."
+            description="Remaster variation intensity: 'high' for maximum variation, 'normal' (default) for balanced, or 'subtle' for minimal changes."
         ),
-    ],
+    ] = "normal",
     model: Annotated[
         SunoModel | None,
         Field(description="Existing remaster preset ID. Omit for new requests."),

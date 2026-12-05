@@ -1,5 +1,6 @@
 """Unit tests for audio tools (mocked client, no network)."""
 
+import json
 from unittest.mock import AsyncMock, patch
 
 import pytest
@@ -179,6 +180,46 @@ class TestInspoTool:
 
 
 class TestRemasterTool:
+    @pytest.mark.asyncio
+    async def test_remaster_defaults_to_normal_without_model(self, mock_audio_response):
+        with patch(
+            "tools.audio_tools.client.generate_audio",
+            new=AsyncMock(return_value=mock_audio_response),
+        ) as mock_generate:
+            await suno_remaster_music(audio_id="audio-1")
+
+        assert mock_generate.await_args.kwargs == {
+            "action": "remaster",
+            "audio_id": "audio-1",
+            "variation_category": "normal",
+            "callback_url": None,
+        }
+
+    @pytest.mark.asyncio
+    @pytest.mark.parametrize("model", ["chirp-v6-mini", "chirp-v5-5", "chirp-v3-0"])
+    async def test_remaster_preserves_explicit_model(self, model, mock_audio_response):
+        with patch(
+            "tools.audio_tools.client.generate_audio",
+            new=AsyncMock(return_value=mock_audio_response),
+        ) as mock_generate:
+            await suno_remaster_music(audio_id="audio-1", model=model)
+
+        assert mock_generate.await_args.kwargs["model"] == model
+        assert mock_generate.await_args.kwargs["variation_category"] == "normal"
+
+    @pytest.mark.asyncio
+    async def test_remaster_preserves_audio_metadata_without_model(self, mock_audio_response):
+        del mock_audio_response["data"][0]["model"]
+        with patch(
+            "tools.audio_tools.client.generate_audio",
+            new=AsyncMock(return_value=mock_audio_response),
+        ):
+            result = json.loads(await suno_remaster_music(audio_id="audio-1"))
+
+        assert result["success"] is True
+        assert result["data"] == mock_audio_response["data"]
+        assert "model" not in result["data"][0]
+
     @pytest.mark.asyncio
     async def test_remaster_forwards_variation_category(self, mock_audio_response):
         with patch(
