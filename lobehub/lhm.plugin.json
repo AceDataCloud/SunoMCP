@@ -27,22 +27,31 @@
             "type": "string"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Suno model version. 'chirp-v5-5' is the latest and recommended for best quality with 8-minute max duration. 'chirp-v4-5' is a reliable choice for most use cases. Older models (v3, v3-5, v4) have shorter duration limits.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "instrumental": {
             "default": false,
@@ -65,7 +74,7 @@
               }
             ],
             "default": null,
-            "description": "Variation intensity for v5+ models. 'high' for maximum variation, 'normal' for balanced, 'subtle' for minimal changes. Only supported in chirp-v5 and above.",
+            "description": "Remaster variation category. Use the remaster tool to apply it.",
             "title": "Variation Category"
           },
           "callback_url": {
@@ -109,7 +118,7 @@
     {
       "name": "suno_generate_custom_music",
       "title": null,
-      "description": "Generate AI music with full control over lyrics, title, and style (Custom Mode).\n\n    This gives you complete creative control over the song. You provide the lyrics\n    with section markers, and Suno generates the melody and arrangement.\n\n    Use this when:\n    - You have specific lyrics you want to use\n    - You want precise control over the music style\n    - You need a specific song title\n    - You want to specify vocal gender (v4.5+ models)\n    - You want the API to auto-generate lyrics from a prompt (use lyric_prompt)\n    - You need a specific track length (use duration)\n\n    For quick generation without writing lyrics, use suno_generate_music instead.\n\n    Returns:\n        Task ID and generated audio information including URLs, title, lyrics, and duration.\n    ",
+      "description": "Generate AI music with full control over lyrics, title, and style (Custom Mode).\n\n    This gives you complete creative control over the song. You provide the lyrics\n    with section markers, and Suno generates the melody and arrangement.\n\n    Use this when:\n    - You have specific lyrics you want to use\n    - You want precise control over the music style\n    - You need a specific song title\n    - You want to specify vocal gender\n    - You want the API to auto-generate lyrics from a prompt (use lyric_prompt)\n    - You need a specific track length (use duration)\n\n    For quick generation without writing lyrics, use suno_generate_music instead.\n\n    Returns:\n        Task ID and generated audio information including URLs, title, lyrics, and duration.\n    ",
       "inputSchema": {
         "properties": {
           "lyric": {
@@ -131,22 +140,31 @@
             "type": "string"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Suno model version. 'chirp-v5-5' or 'chirp-v5' recommended for best quality.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "instrumental": {
             "default": false,
@@ -175,7 +193,7 @@
           },
           "vocal_gender": {
             "default": "",
-            "description": "Preferred vocal gender. 'f' for female, 'm' for male, empty string for AI to decide. Only works with v4.5+ models.",
+            "description": "Preferred vocal gender. 'f' for female, 'm' for male, empty string for AI to decide.",
             "enum": [
               "",
               "f",
@@ -199,7 +217,7 @@
               }
             ],
             "default": null,
-            "description": "Variation intensity for v5+ models. 'high' for maximum variation, 'normal' for balanced, 'subtle' for minimal changes. Only supported in chirp-v5 and above.",
+            "description": "Remaster variation category. Use the remaster tool to apply it.",
             "title": "Variation Category"
           },
           "weirdness": {
@@ -238,7 +256,7 @@
               }
             ],
             "default": null,
-            "description": "Target length of the generated track in seconds, an integer between 10 and 360. Only takes effect for the 'generate' action in custom mode with model 'chirp-v5-5'; other combinations return a 400 error. The finished track lands near this value but is not guaranteed to match it exactly.",
+            "description": "Target song length in whole seconds (10–360), used by the generate action.",
             "title": "Duration"
           },
           "callback_url": {
@@ -304,22 +322,31 @@
             "type": "string"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use for the extension.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "callback_url": {
             "anyOf": [
@@ -385,22 +412,31 @@
             "type": "string"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use for the cover.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "audio_weight": {
             "anyOf": [
@@ -524,22 +560,31 @@
             "type": "string"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "callback_url": {
             "anyOf": [
@@ -600,24 +645,6 @@
               "subtle"
             ],
             "title": "Variation Category",
-            "type": "string"
-          },
-          "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use for remastering. Supported choices are chirp-v4-5-plus, chirp-v5, and chirp-v5-5.",
-            "enum": [
-              "chirp-v6",
-              "chirp-v6-wild",
-              "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
-              "chirp-v5",
-              "chirp-v5-5"
-            ],
-            "title": "Model",
             "type": "string"
           },
           "callback_url": {
@@ -750,22 +777,31 @@
             "type": "string"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "callback_url": {
             "anyOf": [
@@ -864,22 +900,31 @@
             "type": "string"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "callback_url": {
             "anyOf": [
@@ -939,22 +984,31 @@
             "type": "string"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "audio_weight": {
             "anyOf": [
@@ -1047,22 +1101,31 @@
             "type": "boolean"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "callback_url": {
             "anyOf": [
@@ -1174,22 +1237,31 @@
             "type": "string"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "callback_url": {
             "anyOf": [
@@ -1262,22 +1334,31 @@
             "title": "Underpainting End"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "callback_url": {
             "anyOf": [
@@ -1348,22 +1429,31 @@
             "title": "Overpainting End"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "callback_url": {
             "anyOf": [
@@ -1434,22 +1524,31 @@
             "title": "Samples End"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Model version to use.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "callback_url": {
             "anyOf": [
@@ -1522,22 +1621,31 @@
             "type": "string"
           },
           "model": {
-            "default": "chirp-v5-5",
-            "description": "Suno model version to use for the inspired generation.",
+            "default": "chirp-v6",
+            "description": "Suno song generation model.",
             "enum": [
               "chirp-v6",
               "chirp-v6-wild",
               "chirp-v6-mini",
-              "chirp-v3-0",
-              "chirp-v3-5",
-              "chirp-v4",
-              "chirp-v4-5",
-              "chirp-v4-5-plus",
+              "chirp-v5-5",
               "chirp-v5",
-              "chirp-v5-5"
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
             ],
             "title": "Model",
-            "type": "string"
+            "type": "string",
+            "x-deprecated-enum": [
+              "chirp-v5-5",
+              "chirp-v5",
+              "chirp-v4-5-plus",
+              "chirp-v4-5",
+              "chirp-v4",
+              "chirp-v3-5",
+              "chirp-v3-0"
+            ]
           },
           "audio_weight": {
             "anyOf": [
@@ -1853,7 +1961,7 @@
     {
       "name": "suno_list_models",
       "title": null,
-      "description": "List all available Suno models and their capabilities.\n\n    Shows all available model versions with their limits, features, and\n    recommended use cases. Use this to understand which model to choose\n    for your music generation.\n\n    Model comparison:\n    - chirp-v6: Current v6 model\n    - chirp-v6-wild: v6 Wild model\n    - chirp-v6-mini: v6 Mini model\n    - chirp-v5-5: Previous model name, retained for compatibility\n    - chirp-v5: High quality, 8-minute max duration\n    - chirp-v4-5-plus: High quality with 8-minute duration\n    - chirp-v4-5: Recommended balance of quality and speed, 4-minute duration\n    - chirp-v4: Good quality, 150 seconds max\n    - chirp-v3-5/v3: Legacy models, 120 seconds max\n\n    Returns:\n        Table of all models with their version, limits, and features.\n    ",
+      "description": "List the available V6 Suno song models and their input limits.",
       "inputSchema": {
         "properties": {},
         "title": "suno_list_modelsArguments",

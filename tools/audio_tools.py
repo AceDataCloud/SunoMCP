@@ -28,7 +28,7 @@ async def suno_generate_music(
     model: Annotated[
         SunoModel,
         Field(
-            description="Suno model version. 'chirp-v5-5' is the latest and recommended for best quality with 8-minute max duration. 'chirp-v4-5' is a reliable choice for most use cases. Older models (v3, v3-5, v4) have shorter duration limits."
+            description="Suno V6 model. Use chirp-v6 for general creation, chirp-v6-wild for experimentation, or chirp-v6-mini for quick iterations."
         ),
     ] = DEFAULT_MODEL,
     instrumental: Annotated[
@@ -39,9 +39,7 @@ async def suno_generate_music(
     ] = False,
     variation_category: Annotated[
         VariationCategory | None,
-        Field(
-            description="Variation intensity for v5+ models. 'high' for maximum variation, 'normal' for balanced, 'subtle' for minimal changes. Only supported in chirp-v5 and above."
-        ),
+        Field(description="Variation category for remastering. Use the remaster tool to apply it."),
     ] = None,
     variety: Annotated[
         SunoVariety | None, Field(description="Result diversity: off, normal, high, extra, or max.")
@@ -106,7 +104,7 @@ async def suno_generate_custom_music(
     model: Annotated[
         SunoModel,
         Field(
-            description="Suno model version. 'chirp-v5-5' or 'chirp-v5' recommended for best quality."
+            description="Suno V6 model. Use chirp-v6 for general creation, chirp-v6-wild for experimentation, or chirp-v6-mini for quick iterations."
         ),
     ] = DEFAULT_MODEL,
     instrumental: Annotated[
@@ -130,14 +128,12 @@ async def suno_generate_custom_music(
     vocal_gender: Annotated[
         VocalGender,
         Field(
-            description="Preferred vocal gender. 'f' for female, 'm' for male, empty string for AI to decide. Only works with v4.5+ models."
+            description="Preferred vocal gender. 'f' for female, 'm' for male, empty string for AI to decide."
         ),
     ] = "",
     variation_category: Annotated[
         VariationCategory | None,
-        Field(
-            description="Variation intensity for v5+ models. 'high' for maximum variation, 'normal' for balanced, 'subtle' for minimal changes. Only supported in chirp-v5 and above."
-        ),
+        Field(description="Variation category for remastering. Use the remaster tool to apply it."),
     ] = None,
     weirdness: Annotated[
         float | None,
@@ -187,7 +183,7 @@ async def suno_generate_custom_music(
     - You have specific lyrics you want to use
     - You want precise control over the music style
     - You need a specific song title
-    - You want to specify vocal gender (v4.5+ models)
+    - You want to specify vocal gender
     - You want the API to auto-generate lyrics from a prompt (use lyric_prompt)
     - You need a specific track length (use duration)
 
@@ -491,11 +487,9 @@ async def suno_remaster_music(
         ),
     ],
     model: Annotated[
-        SunoModel,
-        Field(
-            description="Model version to use for remastering. Supported choices are chirp-v4-5-plus, chirp-v5, and chirp-v5-5."
-        ),
-    ] = DEFAULT_MODEL,
+        SunoModel | None,
+        Field(description="Existing remaster preset ID. Omit for new requests."),
+    ] = None,
     callback_url: Annotated[
         str | None,
         Field(description="Webhook callback URL for asynchronous notifications."),
@@ -508,7 +502,6 @@ async def suno_remaster_music(
 
     Use this when:
     - You want to improve the audio quality of a generated song
-    - You want a song generated with an older model to sound better
     - You need a polished, production-ready version
 
     Returns:
@@ -518,7 +511,7 @@ async def suno_remaster_music(
         action="remaster",
         audio_id=audio_id,
         variation_category=variation_category,
-        model=model,
+        **({"model": model} if model is not None else {}),
         callback_url=callback_url,
     )
     return format_audio_result(result)

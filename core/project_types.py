@@ -4,19 +4,10 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from core.types import SunoModel
+
 Identifier = Annotated[str, Field(min_length=1)]
 NonNegative = Annotated[float, Field(ge=0)]
-ProjectModel = Literal[
-    "chirp-v3-5",
-    "chirp-v4",
-    "chirp-v4-5",
-    "chirp-v4-5-plus",
-    "chirp-v5",
-    "chirp-v5-5",
-    "chirp-v6",
-    "chirp-v6-wild",
-    "chirp-v6-mini",
-]
 
 
 class ProjectInput(BaseModel):
@@ -84,7 +75,7 @@ class AddProjectTrack(AsyncProject, BeatRange):
 
 class SourceSection(AsyncProject):
     source_audio_id: Identifier
-    model: ProjectModel
+    model: SunoModel
     start_seconds: NonNegative
     end_seconds: NonNegative
     title: str | None = None

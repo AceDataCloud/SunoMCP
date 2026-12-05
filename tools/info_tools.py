@@ -5,54 +5,18 @@ from core.server import mcp
 
 @mcp.tool()
 async def suno_list_models() -> str:
-    """List all available Suno models and their capabilities.
-
-    Shows all available model versions with their limits, features, and
-    recommended use cases. Use this to understand which model to choose
-    for your music generation.
-
-    Model comparison:
-    - chirp-v6: Current v6 model
-    - chirp-v6-wild: v6 Wild model
-    - chirp-v6-mini: v6 Mini model
-    - chirp-v5-5: Previous model name, retained for compatibility
-    - chirp-v5: High quality, 8-minute max duration
-    - chirp-v4-5-plus: High quality with 8-minute duration
-    - chirp-v4-5: Recommended balance of quality and speed, 4-minute duration
-    - chirp-v4: Good quality, 150 seconds max
-    - chirp-v3-5/v3: Legacy models, 120 seconds max
-
-    Returns:
-        Table of all models with their version, limits, and features.
-    """
-    # Last updated: 2026-08-04
+    """List the Suno song models and their input limits."""
     return """Available Suno Models:
 
-| Model           | Version | Prompt Limit | Lyric Limit  | Title Limit | Style Limit | Max Duration |
-|-----------------|---------|--------------|--------------|-------------|-------------|--------------|
-| chirp-v6        | V6      | API-defined  | API-defined   | API-defined | API-defined | API-defined  |
-| chirp-v6-wild   | V6 Wild | API-defined  | API-defined   | API-defined | API-defined | API-defined  |
-| chirp-v6-mini   | V6 Mini | API-defined  | API-defined   | API-defined | API-defined | API-defined  |
-| chirp-v5-5      | V5.5    | 500 chars    | 5000 chars   | 100 chars   | 1000 chars  | 8 minutes    |
-| chirp-v5        | V5      | 500 chars    | 5000 chars   | 100 chars   | 1000 chars  | 8 minutes    |
-| chirp-v4-5-plus | V4.5+   | 500 chars    | 5000 chars   | 100 chars   | 1000 chars  | 8 minutes    |
-| chirp-v4-5      | V4.5    | 500 chars    | 5000 chars   | 100 chars   | 1000 chars  | 4 minutes    |
-| chirp-v4        | V4      | 500 chars    | 3000 chars   | 80 chars    | 200 chars   | 150 seconds  |
-| chirp-v3-5      | V3.5    | 500 chars    | 3000 chars   | 80 chars    | 200 chars   | 120 seconds  |
-| chirp-v3-0      | V3      | 500 chars    | 3000 chars   | 80 chars    | 200 chars   | 120 seconds  |
+| Model | Use |
+| --- | --- |
+| chirp-v6 | General song creation (default) |
+| chirp-v6-wild | Experimental styles and arrangements |
+| chirp-v6-mini | Fast iterations |
 
-Prompt limit applies to inspiration mode (custom=false) and is 500 chars for every
-model. Lyric, title and style limits apply to custom mode (custom=true).
-
-Recommended: chirp-v6. The v6 Wild and v6 Mini variants are also available.
-
-Features by Version:
-- V4.5+: Vocal gender control ('f' for female, 'm' for male)
-- V5/V5.5: High quality model with 8-minute songs
-- Explicit track length via the `duration` parameter (integer seconds, 10-360).
-  Only supported for the `generate` action in custom mode on chirp-v5-5; other
-  combinations return a 400 error. "Max Duration" above is the model ceiling for
-  an unguided generation; `duration` is a target you request.
+Simple prompts allow up to 500 characters. Advanced creation allows up to
+5000 characters of lyrics, 1000 for style, and 100 for a title.
+For generate, duration is an optional target of 10 to 360 seconds.
 """
 
 

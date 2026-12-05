@@ -149,7 +149,7 @@ class TestInspoTool:
                 prompt="warm acoustic folk",
                 style="acoustic, folk, warm",
                 title="Inspo Demo",
-                model="chirp-v5",
+                model="chirp-v6-wild",
                 audio_weight=0.6,
             )
 
@@ -157,7 +157,7 @@ class TestInspoTool:
         payload = mock_generate.await_args.kwargs
         assert payload["action"] == "inspo"
         assert payload["audio_urls"] == ["https://cdn1.suno.ai/ref.mp3"]
-        assert payload["model"] == "chirp-v5"
+        assert payload["model"] == "chirp-v6-wild"
         assert payload["audio_weight"] == 0.6
         assert payload["style"] == "acoustic, folk, warm"
         assert "test-task-123" in result
@@ -188,14 +188,12 @@ class TestRemasterTool:
             await suno_remaster_music(
                 audio_id="audio-1",
                 variation_category="subtle",
-                model="chirp-v5-5",
             )
 
         assert mock_generate.await_args.kwargs == {
             "action": "remaster",
             "audio_id": "audio-1",
             "variation_category": "subtle",
-            "model": "chirp-v5-5",
             "callback_url": None,
         }
 
@@ -308,7 +306,7 @@ class TestCustomDuration:
             await suno_generate_custom_music(
                 lyric="[Verse]\nhello",
                 title="Duration Demo",
-                model="chirp-v5-5",
+                model="chirp-v6",
                 duration=330,
             )
 
@@ -327,7 +325,7 @@ class TestCustomDuration:
             await suno_generate_custom_music(
                 lyric="[Verse]\nhello",
                 title="No Duration",
-                model="chirp-v5-5",
+                model="chirp-v6",
             )
 
         assert "duration" not in mock_generate.await_args.kwargs
@@ -342,7 +340,7 @@ class TestCustomDuration:
                 "suno_generate_custom_music",
                 {
                     "lyric": "[Verse]\nhello",
-                    "model": "chirp-v4",
+                    "model": "chirp-v3-5",
                     "duration": 60,
                 },
             )

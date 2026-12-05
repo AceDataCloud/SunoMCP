@@ -76,7 +76,7 @@ Search for `mcp-suno` (or `io.github.AceDataCloud/mcp-suno`) to locate the exact
 | `suno_cover_music` | Create a cover or remix version of an existing song in a different style. |
 | `suno_concat_music` | Concatenate extended song segments into a single complete audio file. |
 | `suno_generate_with_persona` | Generate music using a saved artist persona for consistent vocal style. |
-| `suno_remaster_music` | Remaster an existing song; v5/v5.5 require a variation category. |
+| `suno_remaster_music` | Remaster an existing song with a variation category. |
 | `suno_stems_music` | Separate a song into individual stems (vocals and instruments). |
 | `suno_replace_section` | Replace a specific time range in a song with new generated content. |
 | `suno_upload_extend` | Extend an uploaded audio (your own music) with new AI-generated content. |
@@ -414,15 +414,8 @@ Preserve the optional `error.retryable` value: `true` permits a later retry with
 | `chirp-v6`        | V6      | API-defined  | Current v6 model     |
 | `chirp-v6-wild`   | V6 Wild | API-defined  | v6 Wild model        |
 | `chirp-v6-mini`   | V6 Mini | API-defined  | v6 Mini model        |
-| `chirp-v5-5`      | V5.5    | 8 minutes    | Previous model name  |
-| `chirp-v5`        | V5      | 8 minutes    | High quality         |
-| `chirp-v4-5-plus` | V4.5+   | 8 minutes    | Enhanced quality     |
-| `chirp-v4-5`      | V4.5    | 4 minutes    | Vocal gender control |
-| `chirp-v4`        | V4      | 150 seconds  | Stable               |
-| `chirp-v3-5`      | V3.5    | 120 seconds  | Fast                 |
-| `chirp-v3-0`      | V3      | 120 seconds  | Legacy               |
 
-**Vocal Gender Control** (v4.5+ only):
+**Vocal Gender Control**
 
 - `f` - Female vocals
 - `m` - Male vocals
@@ -437,7 +430,7 @@ Preserve the optional `error.retryable` value: `true` permits a later retry with
 | `ACEDATACLOUD_API_BASE_URL` | API base URL                 | `https://api.acedata.cloud` |
 | `ACEDATACLOUD_OAUTH_CLIENT_ID`  | OAuth client ID (hosted mode) | —                           |
 | `ACEDATACLOUD_PLATFORM_BASE_URL` | Platform base URL            | `https://platform.acedata.cloud` |
-| `SUNO_DEFAULT_MODEL`        | Default model for generation | `chirp-v5-5`                |
+| `SUNO_DEFAULT_MODEL`        | Default model for generation | `chirp-v6`                |
 | `SUNO_REQUEST_TIMEOUT`      | Request timeout in seconds   | `1800`                      |
 | `LOG_LEVEL`                 | Logging level                | `INFO`                      |
 

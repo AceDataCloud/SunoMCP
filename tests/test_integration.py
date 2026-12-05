@@ -42,7 +42,7 @@ class TestAudioTools:
 
         result = await suno_generate_music(
             prompt="A short test jingle, upbeat and happy",
-            model="chirp-v3-5",  # Use v3.5 for faster generation
+            model="chirp-v6-mini",  # Use Mini for fast generation
             instrumental=False,
         )
 
@@ -66,7 +66,7 @@ class TestAudioTools:
             lyric="[Verse]\nThis is a test song\nJust for testing\n[Chorus]\nTest test test",
             title="Test Song",
             style="pop, simple",
-            model="chirp-v3-5",
+            model="chirp-v6-mini",
             instrumental=False,
         )
 
@@ -117,10 +117,6 @@ class TestInfoTools:
         assert "chirp-v6" in result
         assert "chirp-v6-wild" in result
         assert "chirp-v6-mini" in result
-        assert "chirp-v5-5" in result
-        assert "chirp-v5" in result
-        assert "chirp-v4-5" in result
-        assert "chirp-v3" in result
 
     @pytest.mark.asyncio
     async def test_list_actions(self):
@@ -163,7 +159,7 @@ class TestTaskTools:
         # First generate something to get a task ID
         gen_result = await suno_generate_music(
             prompt="Quick test melody",
-            model="chirp-v3-5",
+            model="chirp-v6-mini",
         )
 
         print("\n=== Generation Result ===")
@@ -200,7 +196,7 @@ class TestClientDirectly:
         result = await client.generate_audio(
             action="generate",
             prompt="Very short test",
-            model="chirp-v3-5",
+            model="chirp-v6-mini",
         )
 
         print("\n=== Client Direct Result ===")
@@ -269,7 +265,7 @@ class TestFullWorkflow:
                         lyric=lyrics_text[:500],  # Limit length for test
                         title="Generated Happy Song",
                         style="pop, upbeat",
-                        model="chirp-v3-5",
+                        model="chirp-v6-mini",
                     )
                     print(music_result)
 

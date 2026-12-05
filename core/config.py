@@ -22,9 +22,7 @@ class Settings:
     api_token: str = field(default_factory=lambda: os.getenv("ACEDATACLOUD_API_TOKEN", ""))
 
     # Default Model
-    default_model: str = field(
-        default_factory=lambda: os.getenv("SUNO_DEFAULT_MODEL", "chirp-v5-5")
-    )
+    default_model: str = field(default_factory=lambda: os.getenv("SUNO_DEFAULT_MODEL", "chirp-v6"))
 
     # Request Configuration
     request_timeout: float = field(

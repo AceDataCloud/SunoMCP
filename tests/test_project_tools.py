@@ -18,7 +18,7 @@ PROJECT = {"id": "project-1", "version_id": "version-2"}
 SECTION = {
     **PROJECT,
     "source_audio_id": "audio",
-    "model": "chirp-v5-5",
+    "model": "chirp-v6",
     "start_seconds": 0,
     "end_seconds": 10,
 }
