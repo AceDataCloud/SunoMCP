@@ -144,6 +144,14 @@ class SunoClient:
                     self._handle_error_response(response)
 
                 result = response.json()
+                # Task backends can represent an absent single task as JSON null.
+                # Normalize it to the empty object returned by other backends.
+                if (
+                    result is None
+                    and endpoint == "/suno/tasks"
+                    and payload.get("action", "retrieve") == "retrieve"
+                ):
+                    return {}
                 logger.success(f"✅ Request successful! Task ID: {result.get('task_id', 'N/A')}")
 
                 # Log summary of response

@@ -320,6 +320,8 @@ Tool names in the client include the `suno_` prefix. Start with `suno_list_model
 
 Generation and edits return a **task ID**, not a finished song. Query `suno_get_task` (or `suno_get_tasks_batch` for multiple IDs) until the task reports success and final media URLs. An intermediate audio URL may be only a preview; a failed task should stop polling. Do not repeat the generation call to check progress, because it may submit and bill another task.
 
+If the API does not return a task, the MCP reports `task_not_returned` for a single lookup. A batch lists `not_returned_task_ids` when returned records can be identified, or `unmatched_task_ids` when they cannot. Check the original IDs and application access; an unreturned task is not proof of failure.
+
 For custom lyrics:
 
 > Use `suno_generate_custom_music` with title “Storm”, style “energetic rock”, and these lyrics: `[Verse] Thunder in the night [Chorus] We are the storm`. Then follow the returned task ID to completion.

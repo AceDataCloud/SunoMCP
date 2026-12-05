@@ -3,12 +3,21 @@
 import asyncio
 import json
 from typing import Annotated
+from uuid import UUID
 
 from pydantic import Field
 
 from core.client import client
 from core.server import mcp
 from core.utils import format_task_result
+
+
+def _task_key(value: str) -> str:
+    """Normalize UUIDs while preserving other task IDs exactly."""
+    try:
+        return str(UUID(value))
+    except ValueError:
+        return value
 
 
 @mcp.tool()
@@ -47,6 +56,14 @@ async def suno_get_task(
         id=task_id,
         action="retrieve",
     )
+    if not result:
+        return json.dumps(
+            {
+                "error": "task_not_returned",
+                "task_id": task_id,
+                "message": "No task was returned. Check the original ID and application access before retrying.",
+            }
+        )
     # Throttle polling: sleep 5s for incomplete tasks so LLM clients
     # don't burn through poll attempts in seconds.
     raw_response = result.get("response")
@@ -87,6 +104,8 @@ async def suno_get_tasks_batch(
 
     The MCP treats response.success=true as complete and response.success=false as
     failed when the API omits its top-level state.
+    IDs not returned by the API are listed separately when returned records can
+    be identified. Otherwise unmatched IDs are reported without claiming failure.
 
     Returns:
         Status and audio information for all queried tasks.
@@ -99,5 +118,38 @@ async def suno_get_tasks_batch(
     # Keep every result shape: projects and trained models return objects, while
     # music/MIDI/media tasks return lists or other endpoint-specific fields.
     payload = dict(result)
-    payload["items"] = [json.loads(format_task_result(item)) for item in result.get("items", [])]
+    items = result.get("items", [])
+    if not isinstance(items, list):
+        return json.dumps(payload, ensure_ascii=False, indent=2)
+    payload["items"] = [
+        json.loads(format_task_result(item)) if isinstance(item, dict) else item for item in items
+    ]
+    if "items" in result and not result.get("error") and result.get("success") is not False:
+        # Null and empty objects are placeholders for missing tasks. Any other
+        # item without an ID may still be a task, so do not claim IDs are missing.
+        nonempty = [item for item in items if item is not None and item != {}]
+        returned = [
+            item.get("id") or item.get("task_id") for item in nonempty if isinstance(item, dict)
+        ]
+        returned_keys = {_task_key(value) for value in returned if isinstance(value, str) and value}
+        unmatched = []
+        seen = set()
+        for value in task_ids:
+            key = _task_key(value)
+            if key not in returned_keys and key not in seen:
+                unmatched.append(value)
+                seen.add(key)
+        if unmatched:
+            if len(returned) == len(nonempty) and all(
+                isinstance(value, str) and value for value in returned
+            ):
+                payload["mcp_task_lookup"] = {
+                    "not_returned_task_ids": unmatched,
+                    "message": "The API did not return these IDs; check the IDs and application access.",
+                }
+            else:
+                payload["mcp_task_lookup"] = {
+                    "unmatched_task_ids": unmatched,
+                    "message": "Some returned records lack IDs, so these tasks could not be matched. Check the IDs and application access.",
+                }
     return json.dumps(payload, ensure_ascii=False, indent=2)
