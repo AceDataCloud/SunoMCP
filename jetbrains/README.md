@@ -1,20 +1,37 @@
 # Suno
 
-Independent Suno music integration provided by Ace Data Cloud for JetBrains IDEs. Not an official Suno or JetBrains product.
+[中文上手](README.zh-CN.md)
 
-[中文完整教程](README.zh-CN.md)
+Generate music with Suno and retrieve the finished result in your JetBrains IDE. Published by Ace Data Cloud as an independent integration with Suno.
 
-## Install from Marketplace
+## Install
 
-[Open the official installation entry](https://plugins.jetbrains.com/plugin/30782-suno-mcp), or search **Suno** in **Settings → Plugins → Marketplace** and check publisher **AceDataCloud**. Official Marketplace entry exists; new panel awaits an approved release.
+Search for **Suno** under **Settings → Plugins → Marketplace** and check the publisher, Ace Data Cloud. [Marketplace lookup](https://plugins.jetbrains.com/plugin/30782-suno-mcp). If your IDE offers no compatible release, use the gear menu’s **Install Plugin from Disk** with a trusted ZIP for this plugin.
 
-The new native panel is under **Settings → Tools → Suno MCP → Suno**. It provides model discovery, an explicit model field, prompt submission, existing-task lookup and the raw service result. It does not require AI Assistant. Plugin installation is free; API operations use your Ace application's permissions and balance.
+## First request in the native panel
 
-![Official JetBrains Marketplace installation screen](_assets/marketplace-official.png)
+Use the service tab for these steps. If an older installation only shows MCP configuration, follow the AI Assistant steps below.
 
-Source: [JetBrains installation documentation](https://www.jetbrains.com/help/idea/managing-plugins.html), official 2026.2 documentation image downloaded 2026-10-18. It shows another plugin, not an Ace installation or runtime result.
+1. Open **Settings → Tools → Suno MCP → Suno**. Click **Get API key** and paste your service-enabled application key into **Application API Key**. Closing this settings page clears the native panel’s key from memory.
+2. Click **List models** to see the available identifiers. Open **Current pricing**, then enter your chosen ID under **Model (choose explicitly)**.
+3. Under **Prompt**, try `A gentle acoustic melody with fingerpicked guitar.`. Click **Generate music**, then **Submit once** when you accept the charge for one request.
+4. Open the finished result. If the service returns a task ID, keep it, enter or confirm it under **Existing task ID** and click **Check existing task**. For a pending result or timeout, check the same ID again.
 
-## Get an application API key
+`suno_generate_music` · `suno_get_task(task_id="TASK_ID")`
+
+## Connect AI Assistant over HTTP
+
+1. Open **Settings → Tools → Suno MCP** and select the **AI Assistant MCP (optional)** tab. Sign in to [Applications](https://platform.acedata.cloud/console/applications?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen) and copy an application key with access to this service from **General application**. Create a key if the card has none.
+2. Paste the raw value in **API Token**, click **Apply** to save it, then click **Copy HTTP Config**. The copied configuration contains your credential. Keep it in your personal IDE settings.
+3. Open **Settings → Tools → AI Assistant → Model Context Protocol (MCP)**, click **Add**, select **HTTP**, paste the configuration and save. Check that the server connects, then call the tool below in AI Assistant chat.
+
+Call `suno_list_models` to see supported models.
+
+### Local STDIO connection
+
+For a local server, install [uv](https://docs.astral.sh/uv/) and make `uvx` available to the IDE. After saving the credential, click **Copy STDIO Config**. In AI Assistant’s **Add** dialog select **STDIO** and paste the configuration to launch `mcp-suno`. Choose one transport per server.
+
+## Credentials and troubleshooting
 
 <!-- BEGIN TOKEN ONBOARDING -->
 1. Open [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen). Sign in, or register an account first.
@@ -28,42 +45,16 @@ Confirm the application's balance can cover your first request; any trial allowa
 **Optional — separate integration key:** After setup, use **Keys / Manage Keys → Create** if you need an independently revocable key. Review **Expiration Time**, **Set Usage Limitation**, and **Allowed APIs**, then copy the new token from the key list. See the [detailed credential guide](https://platform.acedata.cloud/documents/platform-credential-create?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen).
 <!-- END TOKEN ONBOARDING -->
 
-The new native panel keeps its key in memory and clears it when the settings page closes. Paste the raw key into **Application API Key** in the Suno tab. The older optional MCP helper stores its separate settings key locally; do not put credentials in shared project files.
+If tools are missing, check the server status in AI Assistant and refresh its tools. For a 401, check the credential and its expiry. For a 403, check service permissions. Keep configurations containing credentials out of shared projects and screenshots.
 
-## First use and existing task lookup
+JetBrains installation and MCP dialog examples
 
-1. Click **List models** to read this service's full model catalog, including compatible aliases returned by the service. Review [current pricing](https://platform.acedata.cloud/models?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen), then enter the exact model ID you want. The plugin does not filter model names by brand prefix or silently select a substitute.
-2. Enter a prompt and click **Generate music**. Review the one-request charge confirmation. Cancel if the model, access or balance is unclear. No automatic generation or retry runs.
-3. Copy the returned `task_id` to **Existing task ID** if it is not filled automatically. Click **Check existing task** on that same ID until the response reports a terminal state. Keep the result/URL and verify it opens before calling the job successful. A pending response or accepted request is not completed media.
-4. If a submission times out, do not submit again blindly. Find the original task in your Ace account first to avoid duplicate charges. A failed/content-restricted/rate-limited result must remain distinct.
+![Marketplace](_assets/marketplace-official.png) · [JetBrains Plugins](https://www.jetbrains.com/help/idea/managing-plugins.html)
 
-Read-only first-use tool: `suno_list_models`. Generation tool: `suno_generate_music`. Same-task query: `suno_get_task(task_id="EXISTING_TASK_ID")`. This guide contains no proof of a newly paid generation or revenue.
+![MCP](_assets/mcp-http-official.png) · [JetBrains MCP](https://www.jetbrains.com/help/ai-assistant/mcp.html#connect-to-an-mcp-server)
 
-## Optional AI Assistant tools
+[Plugin source](https://github.com/AceDataCloud/SunoMCP) · [PyPI](https://pypi.org/project/mcp-suno/)
 
-If you use AI Assistant, the second tab can still copy the HTTP/STDIO configuration. Paste it into **Settings → Tools → AI Assistant → Model Context Protocol → HTTP**, then Apply and review the available tools. This optional route is separate from an LLM provider.
+[Service documentation](https://platform.acedata.cloud/documents/suno-mcp?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen) · [Server tools and configuration](../README.md) · [JetBrains MCP](https://www.jetbrains.com/help/ai-assistant/mcp.html#connect-to-an-mcp-server)
 
-![Official AI Assistant HTTP MCP dialog](_assets/mcp-http-official.png)
-
-Source: [JetBrains MCP documentation](https://www.jetbrains.com/help/ai-assistant/mcp.html), official 2026.2 image downloaded 2026-10-18. Empty official dialog, not a screenshot of Ace connected. No fabricated screenshot of the new panel is included; real panel screenshots remain a release acceptance item.
-
-```json
-{"mcpServers": {"suno": {"url": "https://suno.mcp.acedata.cloud/mcp", "headers": {"Authorization": "Bearer YOUR_API_KEY"}}}}
-```
-
-## Troubleshooting
-
-- **401:** check raw copied key, expiration and Allowed APIs. A `platform-` management token cannot replace an application API key.
-- **403:** check service access or content restrictions. Do not change to another model without choosing and pricing it explicitly.
-- **429:** wait before a later manual attempt; the plugin does not retry generation.
-- **Pending task:** query the same ID. Never treat HTTP 200 or an accepted task as completed media.
-- **Plugin missing from search:** only approved public versions can be installed normally. Source, local ZIPs and uploaded review candidates are separate stages.
-- **Want an Ace model in AI Assistant's provider dropdown?** This is a service plugin, not a default LLM preset. JetBrains currently documents a separate [third-party model setup](https://www.jetbrains.com/help/ai-assistant/use-custom-models.html).
-
-## 中文上手
-
-请参阅[中文完整教程](README.zh-CN.md)：包含注册、专用 Key 图文步骤、本平台填写位置、首用与同 ID 查询、结果和排错。新原生面板仍待正式发版与真实界面验收；下方官方参考图不代表 Ace 已连接。
-
-## Source and support
-
-[Source repository](https://github.com/AceDataCloud/SunoMCP) · [Service documentation](https://platform.acedata.cloud/documents/suno-mcp?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen) · [Current pricing](https://platform.acedata.cloud/models?utm_source=jetbrains_marketplace&utm_medium=referral&utm_campaign=evergreen). Source of truth: [AceDataCloud/MCPs](https://github.com/AceDataCloud/MCPs). Existing MCP server and billing are reused. MIT.
+MIT
