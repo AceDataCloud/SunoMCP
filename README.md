@@ -16,7 +16,9 @@ Generate AI music, lyrics, and manage audio projects directly from Claude, VS Co
 
 ## Generate your first song
 
-1. Add `https://suno.mcp.acedata.cloud/mcp` to an MCP client and finish browser sign-in. For API-key or local setup, follow the [connection instructions](#connect-in-minutes).
+1. Connect Suno to your client.
+   - To sign in with your browser, add `https://suno.mcp.acedata.cloud/mcp` using the steps for [Claude or Claude Desktop](#claude-and-claude-desktop-chat), [Claude Code](#claude-code), [Cursor](#cursor), [VS Code](#vs-code-with-github-copilot), or [Codex](#codex-cli-or-codex-app).
+   - To use your own API key, follow [hosted API token setup](#api-token-hosted-server) or [local stdio setup](#local-stdio-server).
 2. Confirm Suno is available to your account, then check the **Pricing** tab and your balance. Music generation uses Ace Data Cloud Credits. [Suno service and pricing](https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329?utm_source=github&utm_medium=referral&utm_campaign=evergreen)
 3. Paste this prompt into your connected client.
 
