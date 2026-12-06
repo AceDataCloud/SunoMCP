@@ -62,7 +62,7 @@ Find the Ace-provided [Suno source listing](https://glama.ai/mcp/servers/AceData
 
 ## Suno in goose
 
-Use the independent **Suno** native goose plugin: [install and API Token guide](goose/README.md) · [简体中文](goose/README_zh_Hans.md). It reuses this MCP server and does not imply goose Marketplace or default-provider inclusion.
+Use the independent **Suno** native goose plugin: [install and API Token guide](https://github.com/AceDataCloud/MCPs/blob/main/suno/goose/README.md) · [简体中文](https://github.com/AceDataCloud/MCPs/blob/main/suno/goose/README_zh_Hans.md). It reuses this MCP server and does not imply goose Marketplace or default-provider inclusion.
 
 ## Find the Suno integration in the official MCP Registry
 
@@ -607,7 +607,7 @@ Contributions are welcome! Please:
 
 ## License
 
-MIT License - see [LICENSE](LICENSE) for details.
+MIT License - see [LICENSE](https://github.com/AceDataCloud/MCPs/blob/main/suno/LICENSE) for details.
 
 ## Links
 
