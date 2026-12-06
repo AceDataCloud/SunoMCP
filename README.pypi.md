@@ -31,6 +31,19 @@ If the task fails, show the error and stop.
 
 Open a final `audio_url` from the completed task to hear your song. While it is pending, check the original task ID again without submitting another generation. [Suno MCP guide](https://platform.acedata.cloud/documents/suno-mcp?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen)
 
+## Suno for Claude
+
+In Claude, open the **Suno** plugin and connect your Ace account. [Plugin guide and examples](https://github.com/AceDataCloud/SunoMCP/tree/main/claude)
+
+To install from the Ace marketplace in Claude Code, run:
+
+```text
+/plugin marketplace add AceDataCloud/SunoMCP
+/plugin install ace-suno@acedatacloud-suno
+```
+
+Then open `/mcp` to sign in. To connect directly in Claude, add `https://suno.mcp.acedata.cloud/mcp` as a custom connector. If you already have this service from another marketplace or a manual setup, enable one copy to avoid duplicate tools.
+
 ## Use in Kiro
 
 [![Add Suno to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=acedatacloud-suno&config=%7B%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22--from%22%2C%22mcp-suno%3D%3D2026.11.25.0%22%2C%22mcp-suno%22%5D%2C%22env%22%3A%7B%22ACEDATACLOUD_API_TOKEN%22%3A%22%24%7BACEDATACLOUD_API_TOKEN%7D%22%7D%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
@@ -510,6 +523,8 @@ mypy core tools
 ```
 
 ### Build & Publish
+
+The **Release Suno for Claude** workflow runs here after changes to `claude/` reach `main`. It validates the bundle, tests installation and publishes the ZIP under the `claude-v<version>` release tag in this repository. To test the ZIP in Claude, choose **Customize → Plugins → Add → Upload plugin**. [Release workflow](https://github.com/AceDataCloud/SunoMCP/actions/workflows/claude-plugin.yml) · [GitHub Releases](https://github.com/AceDataCloud/SunoMCP/releases?q=claude-v) · [Anthropic directory submission](https://claude.com/docs/plugins/submit)
 
 ```bash
 # Install build dependencies

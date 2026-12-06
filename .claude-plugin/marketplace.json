@@ -1,0 +1,16 @@
+{
+  "name": "acedatacloud-suno",
+  "owner": {
+    "name": "Ace Data Cloud"
+  },
+  "metadata": {
+    "description": "Ace Data Cloud's Suno integration for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "ace-suno",
+      "source": "./claude",
+      "description": "Suno through the Ace Data Cloud remote MCP server."
+    }
+  ]
+}

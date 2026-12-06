@@ -4,6 +4,9 @@ on:
     branches:
       - main
     paths-ignore:
+      - 'claude/**'
+      - '.claude-plugin/**'
+      - '.github/workflows/claude-plugin.yml'
       - .gitignore
       - README.md
       - CHANGELOG.md

@@ -3,6 +3,10 @@ name: Publish to PyPI
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'claude/**'
+      - '.claude-plugin/**'
+      - '.github/workflows/claude-plugin.yml'
   workflow_dispatch:
 
 jobs:

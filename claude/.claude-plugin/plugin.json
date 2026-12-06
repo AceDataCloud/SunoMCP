@@ -1,0 +1,18 @@
+{
+  "name": "ace-suno",
+  "displayName": "Suno",
+  "version": "2026.1206.0",
+  "description": "Create Suno songs, write lyrics, extend tracks and retrieve finished audio with your Ace Data Cloud account.",
+  "author": {
+    "name": "Ace Data Cloud",
+    "email": "support@acedata.cloud"
+  },
+  "homepage": "https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329?utm_source=claude&utm_medium=referral&utm_campaign=evergreen",
+  "repository": "https://github.com/AceDataCloud/SunoMCP",
+  "license": "MIT",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://platform.acedata.cloud/documents/suno-mcp?utm_source=claude&utm_medium=referral&utm_campaign=evergreen",
+  "privacyPolicyUrl": "https://platform.acedata.cloud/privacy",
+  "termsOfServiceUrl": "https://platform.acedata.cloud/terms",
+  "supportUrl": "https://github.com/AceDataCloud/SunoMCP/issues"
+}

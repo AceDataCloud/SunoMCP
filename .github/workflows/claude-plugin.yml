@@ -1,0 +1,73 @@
+name: Release Suno for Claude
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'claude/**'
+      - '.claude-plugin/marketplace.json'
+      - '.github/workflows/claude-plugin.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'AceDataCloud/SunoMCP' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: claude-plugin-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Validate the synced plugin
+        env:
+          CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude-service-plugin
+          CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: '1'
+        run: |
+          npm install --global @anthropic-ai/claude-code@2.1.329
+          claude plugin validate --strict --profile directory ./claude
+          claude plugin validate --strict ./.claude-plugin/marketplace.json
+          name=$(jq -er .name claude/.claude-plugin/plugin.json)
+          claude plugin install "$name" --marketplace "$PWD" --scope user
+      - name: Upload, verify and publish the plugin ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=$(jq -er .name claude/.claude-plugin/plugin.json)
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' claude/.claude-plugin/plugin.json)
+          title=$(jq -er .displayName claude/.claude-plugin/plugin.json)
+          tag="claude-v$version"
+          archive="$name-$version.zip"
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            git diff --exit-code "$tag" "$GITHUB_SHA" -- claude
+            source=$(git rev-parse "$tag^{commit}")
+          else
+            source=$GITHUB_SHA
+          fi
+          git archive --format=zip --mtime=2000-01-01T00:00:00Z -o "$RUNNER_TEMP/$archive" "$source:claude"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$source" --latest=false \
+              --draft --title "$title for Claude $version" \
+              --notes "Claude plugin for the [$title MCP](https://github.com/$GITHUB_REPOSITORY/tree/$source/claude)."
+          fi
+          release=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets,isDraft,targetCommitish)
+          if jq -e '.isDraft' <<< "$release" >/dev/null; then
+            draft_target=$(jq -r .targetCommitish <<< "$release")
+            git diff --exit-code "$draft_target" "$source" -- claude
+            if ! jq -e --arg name "$archive" 'any(.assets[]; .name == $name)' <<< "$release" >/dev/null; then
+              gh release upload "$tag" "$RUNNER_TEMP/$archive" --repo "$GITHUB_REPOSITORY"
+            fi
+          fi
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$archive" --dir "$RUNNER_TEMP/readback"
+          cmp "$RUNNER_TEMP/$archive" "$RUNNER_TEMP/readback/$archive"
+          if jq -e '.isDraft' <<< "$release" >/dev/null; then
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest=false
+          fi
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft | grep -Fx false
