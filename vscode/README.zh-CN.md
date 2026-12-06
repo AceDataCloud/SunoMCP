@@ -1,53 +1,105 @@
-# Suno · VS Code 中文教程
+# Suno MCP
 
-[English](https://github.com/AceDataCloud/SunoMCP/blob/main/vscode/README.md) · [官方扩展市场安装](https://marketplace.visualstudio.com/items?itemName=acedatacloud.mcp-suno)
+在 VS Code Chat 中生成歌曲、处理音轨并查询已有任务。
 
-本扩展由 **Ace Data Cloud** 提供和运营，接入对应模型/服务；不是模型或服务品牌方的官方扩展。使用 Ace 的应用 API Token，不能用其他供应方的 Key 替代。安装本服务独立扩展即可注册工具，合集只作可选补充；仍需选择支持工具调用的聊天模型并配置凭据。
+[English](https://github.com/AceDataCloud/SunoMCP/blob/main/vscode/README.md)
 
-## 1. 安装和找到入口
+## 安装与使用
 
-在 VS Code 扩展市场搜索本服务名称，确认发布者为 `acedatacloud`，打开上述安装入口并点击 Install。要求 VS Code 1.101+。安装后不必手写 `mcp.json`。停用合集或手工配置中的同一服务副本，避免工具重复。
+1. 在 VS Code 1.101 或更高版本中，从发布者 **acedatacloud** 安装 [Suno MCP](https://marketplace.visualstudio.com/items?itemName=acedatacloud.mcp-suno)。
+2. 登录[我的应用](https://platform.acedata.cloud/console/applications?utm_source=vscode&utm_medium=referral&utm_campaign=evergreen)，打开通用应用。没有密钥时先创建 API Key，再点图中 **① 复制**。如需独立密钥，点 **② 管理密钥 → 创建**。
 
-## 2. 注册并复制应用 API Token
+   ![Copy the masked application key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/NanoBananaDify/2522b2f57210597af2db866445319334a1677a23/_assets/tutorial/get-api-key-en.png)
 
-1. 打开 [Ace Applications](https://platform.acedata.cloud/console/applications?utm_source=vscode_marketplace&utm_medium=referral&utm_campaign=evergreen)，先注册或登录 Ace。
-2. 找到 **General application（通用应用）**。可复制卡片上的 API Key，或进入 **Keys / Manage Keys → Create** 创建本扩展专用 Key。
-3. 创建时检查有效期、使用限额、Allowed APIs。只开放需要的生成/查询接口，确认服务权限、[当前价格](https://platform.acedata.cloud/models?utm_source=vscode_marketplace&utm_medium=referral&utm_campaign=evergreen)及余额。生成和任务查询是两个操作，允许查询不等于允许生成。
-4. 复制裸 token，不加引号或 `Bearer `。`platform-...` 是账号管理令牌，不能替代图片、视频或音乐服务的应用 Key。
+3. 从命令面板运行 **Suno MCP: Set Ace Data Cloud API Key**，粘贴裸 Key；VS Code 使用 SecretStorage 保存。
+4. 在 **Chat → Agent** 中选择支持工具的模型，打开 **Configure Tools**，启用 **Suno MCP**，请它只调用 `suno_list_models` 查看支持的模型。
 
-![通用应用的API Key复制入口，真实界面参考](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
+生成前核对价格。提交一次后保存原任务 ID，用它查询结果。
 
-![创建独立Key和可选权限限制，真实界面参考](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
+[服务指南与用量说明](https://platform.acedata.cloud/documents/suno-mcp?utm_source=vscode&utm_medium=referral&utm_campaign=evergreen)
 
-上图来自 Ace SunoDify 已有真实平台截图，固定到原始提交；界面标签为英文，仅说明取 Key，不证明本扩展已发布。不要把真实 Key 放到截图、提示词或Git提交。
+## 工具
 
-## 3. 粘贴到VS Code并选工具
+先使用 `suno_list_models`。
 
-运行命令 **Suno: Set Ace Data Cloud API Key**，粘贴应用 Token；保存于 VS Code SecretStorage。服务器地址为 `https://suno.mcp.acedata.cloud/mcp`。若要求信任服务器，先核对地址。
+<details>
+<summary>全部 48 个工具</summary>
 
-打开 **Chat: Manage Language Models**，使所选模型可见，再在 Chat 选择它；可安装独立的 [Ace Chat Models](https://marketplace.visualstudio.com/items?itemName=acedatacloud.chat-models)。打开 **Agent → Configure Tools**，只勾选 `suno_list_models`，列表为空时先 Update Tools。组织禁用 BYOK 时遵守管理员政策。
+| 工具 | 用途 |
+|---|---|
+| `suno_add_stem` | 为已有音乐添加分轨。 |
+| `suno_adjust_speed` | 调整音频速度。 |
+| `suno_all_stems_music` | 分离并导出全部分轨。 |
+| `suno_archive_custom_model` | 归档自己的自定义模型。 |
+| `suno_check_audio_availability` | 检查音频是否可用。 |
+| `suno_concat_music` | 拼接音乐片段。 |
+| `suno_cover_music` | 为已有歌曲生成翻唱。 |
+| `suno_create_custom_model` | 创建自定义音乐模型。 |
+| `suno_create_persona` | 创建音乐人设。 |
+| `suno_create_voice` | 创建自定义声音。 |
+| `suno_delete_persona` | 删除指定的人设。 |
+| `suno_extend_music` | 续写已有音乐。 |
+| `suno_extract_stem` | 提取指定分轨。 |
+| `suno_extract_vocals` | 分离人声。 |
+| `suno_generate_custom_music` | 按自定义歌词和风格生成音乐。 |
+| `suno_generate_inspo` | 使用灵感素材生成音乐。 |
+| `suno_generate_lyrics` | 生成歌词。 |
+| `suno_generate_music` | 从描述生成音乐。 |
+| `suno_generate_sound` | 生成声音片段。 |
+| `suno_generate_with_custom_model` | 使用自定义模型生成音乐。 |
+| `suno_generate_with_persona` | 使用已保存的人设生成音乐。 |
+| `suno_generate_with_persona_vox` | 使用人设声音生成音乐。 |
+| `suno_get_custom_model` | 查看指定自定义模型。 |
+| `suno_get_lyric_format_guide` | 查看歌词格式指南。 |
+| `suno_get_midi` | 获取 MIDI 文件。 |
+| `suno_get_mp3` | 获取 MP3 音频。 |
+| `suno_get_mp4` | 获取 MP4 视频。 |
+| `suno_get_task` | 查询原任务的状态和结果。 |
+| `suno_get_tasks_batch` | 批量查询原任务。 |
+| `suno_get_timing` | 获取歌词时间信息。 |
+| `suno_get_wav` | 获取 WAV 音频。 |
+| `suno_list_actions` | 列出支持的操作。 |
+| `suno_list_custom_models` | 列出当前应用的自定义模型。 |
+| `suno_list_models` | 查看当前支持的音乐模型。 |
+| `suno_list_personas` | 列出已有的人设。 |
+| `suno_manage_project` | 管理音乐项目。 |
+| `suno_mashup_lyrics` | 混合歌词。 |
+| `suno_mashup_music` | 混合已有音乐。 |
+| `suno_optimize_style` | 优化音乐风格描述。 |
+| `suno_overpainting` | 在已有音轨上补充指定内容。 |
+| `suno_remaster_music` | 重制已有音乐。 |
+| `suno_replace_section` | 替换歌曲的指定片段。 |
+| `suno_samples_music` | 生成音乐采样。 |
+| `suno_stems_music` | 分离音乐分轨。 |
+| `suno_underpainting` | 为已有音乐补充底层音轨。 |
+| `suno_upload_audio` | 上传音频素材。 |
+| `suno_upload_cover` | 基于上传的音频生成翻唱。 |
+| `suno_upload_extend` | 续写上传的音频。 |
 
-![真实VS Code模型管理界面参考](https://raw.githubusercontent.com/AceDataCloud/VSCodeModelProvider/667593eb14bf15d434a1c41d47ef1f39199f7d68/assets/tutorial/02-manage-models.png)
+</details>
 
-![真实VS Code工具选择界面参考](https://raw.githubusercontent.com/AceDataCloud/MCPs/537d5767aea410db930e4b01faf5dd14580c8ba7/vscode-bundle/assets/tutorial/04-tools.png)
+### 手动配置 `mcp.json`
 
-VS Code 1.141历史真实截图于2026-10-09收入教程；工具图以OpenAI为例，实际选择本服务和上面指定的工具。不是当前新版本截图，也不能当作本独立卡片已经实测。完整模型设置见 [Ace模型教程](https://github.com/AceDataCloud/VSCodeModelProvider#4-show-the-model-in-chat)。
+使用 **MCP: Open User Configuration** 或工作区中的 `.vscode/mcp.json`。同一服务只注册一次。
 
-## 4. 首次验证与同ID结果查询
-
-```text
-只调用 suno_list_models，显示模型/动作说明，不要生成任何媒体。
+```json
+{
+  "servers": {
+    "suno": {
+      "type": "http",
+      "url": "https://suno.mcp.acedata.cloud/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:acedatacloud_api_token}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "acedatacloud_api_token",
+      "description": "Ace Data Cloud API Key",
+      "password": true
+    }
+  ]
+}
 ```
-
-模型说明工具不生成媒体，也不证明生成权限；没有已完成任务时，图片服务停在工具发现，不要为验安装新发生成。聊天模型和辅助请求仍可能收费，先查模型价格。已有任务只用 `suno_get_task` 查询同一个原ID（将 `TASK_ID` 替换为自己的原任务ID），直至成功或失败；打开结果媒体，并在 [Usage](https://platform.acedata.cloud/console/usage?utm_source=vscode_marketplace&utm_medium=referral&utm_campaign=evergreen) 对应原生成任务及Credits账单。accepted、绿色聊天回合都不等于最终媒体成功，不要重新生成来轮询。
-
-若要做读取当前应用的认证检查，只启用 `suno_list_custom_models`，参数 `limit=1`。成功的 `items` 响应（包括新应用的空列表）说明自定义模型查询可访问；这是 retrieve_batch，不创建音乐或训练模型，也不证明生成权限或余额。Allowed APIs 需允许该查询；聊天模型仍可能单独计费。
-
-## 5. 常见问题
-
-- 看不到模型：先完成 Manage Language Models 和模型扩展设置；不要绕过组织政策。
-- 看不到工具：Update Tools、确认工作区和服务器信任，停用重复的合集/手工副本。
-- 401/403：查Key完整性、应用/服务访问权限、有效期、限额、Allowed APIs与余额。
-- 任务未完成：保留原ID继续查；429或5xx先核原任务和Usage，不自动付费重试。
-
-更多服务说明见 [Documentation](https://platform.acedata.cloud/documents/suno-mcp?utm_source=vscode_marketplace&utm_medium=referral&utm_campaign=evergreen)。支持排查时提供task/trace ID，不提供Key。
