@@ -18,8 +18,6 @@ goose plugin install https://github.com/AceDataCloud/SunoMCP.git
 
 ![真实 Ace 页面：复制已有 Key 或管理 Key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![真实 Ace 页面：创建专用 Key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
 图片来自 SunoDify 固定提交 `8d3d035` 的已脱敏真实教程，2026-10-18 引用，展示共同账户界面，不是本插件生成证据。复制原始 Token 字符串，不加 `Bearer `；`platform-...` 管理 Token 不适用。不要在聊天、共享配置、截图或 Git 中写真实凭据。
 
 ## 3. 在 goose 中使用

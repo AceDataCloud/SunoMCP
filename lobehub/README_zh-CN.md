@@ -20,8 +20,6 @@
 
 ![复制 API Token，Ace 真实历史截图；2026-10-18 引用](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![创建专用 Key，真实凭据已隐藏；历史截图](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
 图来自上面固定 commit 的真实 Ace 页面，拍摄日期未断言；不是 LobeHub 安装或调用成功证据。
 
 ## 3. 在 LobeHub 填写与启用

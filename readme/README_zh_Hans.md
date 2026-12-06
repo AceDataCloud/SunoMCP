@@ -24,9 +24,7 @@ Registry 是目录，不是运行工具的聊天软件，也没有统一的“�
 
 ![Ace 平台真实原图：复制 Key 或管理 Key，内容已遮挡](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![Ace 平台真实原图：创建独立 Key 并按需设置限制](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
-两图源自固定版本 SunoDify 教程，仓库图片更新日期为 **2026-10-09 Asia/Shanghai**，敏感内容已遮挡。创建框的历史名称是 `Dify tutorial`，这里只复用相同平台流程；不能声称已经为本服务新建 Key 或已在客户端填写。
+上图源自固定版本 SunoDify 教程，仓库图片更新日期为 **2026-10-09 Asia/Shanghai**，敏感内容已遮挡。不能声称已经为本服务新建 Key 或已在客户端填写。
 
 ## 3. 在客户端填写连接与 Token
 

@@ -24,9 +24,7 @@
 
 ![复制应用 API Key 或打开 Manage Keys](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![按需创建单独的应用 Key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
-*上两张是 [Suno for Dify 教程](https://github.com/AceDataCloud/SunoDify/blob/8d3d03570e73324220f111f7fe343da0792a8071/README.md) 中的共享 Ace Applications 真实界面，来源固定到提交，2026-10-18 获取。图中 `Dify tutorial` 只是示例名称，本流程可填写 `Kilo Suno`。真实凭据已遮挡；这些图不是 Kilo 调用截图。*
+*上图是 [Suno for Dify 教程](https://github.com/AceDataCloud/SunoDify/blob/8d3d03570e73324220f111f7fe343da0792a8071/README.md) 中的共享 Ace Applications 真实界面，来源固定到提交，2026-10-18 获取。真实凭据已遮挡；该图不是 Kilo 调用截图。*
 
 只复制 **Token 字符串本身**，不要带 `Bearer `、引号或图中的遮挡符号。平台管理 Token（例如 `platform-...`）不是本集成需要的推理凭据。不要把真实 Key 放进聊天、提示词、截图或共享项目配置。
 
