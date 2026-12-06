@@ -23,9 +23,7 @@ The command installs only this service plugin, not a media bundle. Its MCP confi
 
 ![Actual Ace Applications screenshot: copy API Key or Manage Keys](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![Actual Ace key creation screenshot: optional restrictions](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
-These redacted Ace console screenshots are reused from the SunoDify tutorial fixed at commit `8d3d035`; retrieved 2026-10-18. They explain the shared account UI, not a Suno/goose generation result.
+This redacted Ace console screenshot is reused from the SunoDify tutorial fixed at commit `8d3d035`; retrieved 2026-10-18. It explains the shared account UI, not a Suno/goose generation result.
 
 ## 3. Give goose the key
 

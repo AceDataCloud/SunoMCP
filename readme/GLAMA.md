@@ -24,11 +24,9 @@ On November 30, the Suno Connector overview displayed **OAuth · Works in Glama*
 
 ![Ace Applications: copy API Key or manage keys](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-4. If creating a key, use a recognizable name and review expiration, usage limit and Allowed APIs. For this service, check the exact operations you intend to use, including generation **and** task lookup: `/suno/audios, /suno/tasks`. Copy the token after creation. Do not reuse the example name `Dify tutorial` shown in the source image as a requirement.
+4. If creating a key, use a recognizable name and review expiration, usage limit and Allowed APIs. For this service, check the exact operations you intend to use, including generation **and** task lookup: `/suno/audios, /suno/tasks`. Copy the token after creation. Do not reuse
 
-![Ace Create New Credential: optional dedicated key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
-These unchanged Ace Platform screenshots are reused from the [SunoDify guide at commit 8d3d0357](https://github.com/AceDataCloud/SunoDify/blob/8d3d03570e73324220f111f7fe343da0792a8071/README.md), checked 2026-10-18. They show Ace key acquisition, not Glama authorization. Never copy redaction blocks or use a platform-management token as the generation API Token.
+This Ace Platform screenshot is reused from the [SunoDify guide at commit 8d3d0357](https://github.com/AceDataCloud/SunoDify/blob/8d3d03570e73324220f111f7fe343da0792a8071/README.md), checked 2026-10-18. It shows Ace key acquisition, not Glama authorization. Never copy redaction blocks or use a platform-management token as the generation API Token.
 
 ## 3. Connect in Glama using one authentication path
 
@@ -69,7 +67,7 @@ Your chosen input and API credential are used by the connection to reach Ace's A
 
 1. 打开上方 **Glama 服务条目／远程 Connector**，确认作者 **AceDataCloud**。这是 Ace 提供的 Suno 集成，不冒充模型厂商官方插件。目录、个人连接和作者检测是三个不同状态；目前不能把 Unhealthy 写成已安装成功。
 2. 如果使用 API Token，[注册或登录 Ace](https://platform.acedata.cloud/?utm_source=glama&utm_medium=referral&utm_campaign=evergreen) → [Applications／我的应用](https://platform.acedata.cloud/console/applications?utm_source=glama&utm_medium=referral&utm_campaign=evergreen) → **General application／通用应用**。核对服务权限、余额、有效期、用量限制和[当前价格](https://platform.acedata.cloud/models?utm_source=glama&utm_medium=referral&utm_campaign=evergreen)。
-3. 按真实图中的①复制已有 Key；或② **Manage Keys／管理密钥 → Create／创建**，给 Glama 建可独立撤销的专用 Token。启用 API 限制时同时允许所需生成和查询接口。图中值已遮挡，`Dify tutorial`只是原图例名；不要抄遮挡字符，不要用平台管理 Token 代替 API Token。
+3. 按真实图中的①复制已有 Key；或② **Manage Keys／管理密钥 → Create／创建**，给 Glama 建可独立撤销的专用 Token。启用 API 限制时同时允许所需生成和查询接口。不要抄遮挡字符，不要用平台管理 Token 代替 API Token。
 4. 在 Glama 远程连接选择 OAuth 时完成 Ace 登录；选择 API Token 时按实际界面填入 Bearer token，若是原始 Header 表则使用 `Authorization: Bearer ...`。不要在提示词、URL、截图或共享配置里放 Key；实际登录后的字段尚待逐项截图验收，不能虚构按钮位置。
 5. 先检查工具列表，免费调用 `suno_list_models`。确认首用费用后才调用一次 `suno_generate_music`；保存任务 ID，只用 `suno_get_task`查同一任务直到终态。中间预览不是成功结果，不能重复生成来查询进度。
 

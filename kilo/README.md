@@ -24,9 +24,7 @@ Choose **Hosted (API token)** to connect without installing Python. Alternativel
 
 ![Copy an application API key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![Create an optional dedicated application key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
-*Shared Ace Applications screenshots from the [Suno for Dify tutorial](https://github.com/AceDataCloud/SunoDify/blob/8d3d03570e73324220f111f7fe343da0792a8071/README.md), pinned source retrieved 2026-10-18. This account/key page is shared across integrations; these are not Kilo execution screenshots. Real credentials are redacted.*
+*Shared Ace Applications screenshot from the [Suno for Dify tutorial](https://github.com/AceDataCloud/SunoDify/blob/8d3d03570e73324220f111f7fe343da0792a8071/README.md), pinned source retrieved 2026-10-18. This account/key page is shared across integrations; it shows account setup. Real credentials are redacted.*
 
 Copy **only the token**, without `Bearer ` or quotes. A platform management token (`platform-...`) is not an inference credential. Do not paste any key into chat, prompts, screenshots or a shared project configuration.
 

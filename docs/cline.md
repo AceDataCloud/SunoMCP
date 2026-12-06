@@ -26,9 +26,7 @@ This installs one named server, not all Ace services. It does not create an acco
 
 4. Review **Expiration Time**, **Set Usage Limitation**, and **Allowed APIs**. Restrict only as needed and allow both /suno/audios and /suno/tasks. Create the key, return to the list, and copy the complete value.
 
-![Create a dedicated API key with optional restrictions](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
-These are existing redacted Ace console screenshots from the pinned Dify guide (collected 2026-10-18), reused only for the same Ace key controls; the Dify installation steps do not apply to Cline. No live secret is displayed. Copy the token string only: no quotes, spaces or `Bearer `. A `platform-...` account-management token is not this service API key. Any trial balance is what your account currently shows, not a promised allowance.
+This is an existing redacted Ace console screenshot from the pinned Dify guide (collected 2026-10-18), reused only for the same Ace key controls; the Dify installation steps do not apply to Cline. No live secret is displayed. Copy the token string only: no quotes, spaces or `Bearer `. A `platform-...` account-management token is not this service API key. Any trial balance is what your account currently shows, not a promised allowance.
 
 ## 3. Paste the Token in Cline's MCP settings
 
@@ -112,9 +110,7 @@ cline mcp add suno-acedatacloud https://suno.mcp.acedata.cloud/mcp --transport h
 
 4. 检查 **Expiration Time**、**Set Usage Limitation** 和 **Allowed APIs**。只设置所需限制，同时允许本服务的生成和任务查询 API（/suno/audios and /suno/tasks）；创建后返回 Key 列表复制完整值。允许任务查询不代表允许提交生成。
 
-![创建专用 Key 并按需设置有效期、额度和 API 限制](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
-两张图来自固定版本的脱敏 Ace 控制台截图，2026-10-18 复用于同一取 Key 流程；不是 Cline 内授权完成图，也不套用 Dify 安装步骤。复制原始 Token 字符串，不含引号、空格、`Bearer ` 或图片中的遮挡字符。`platform-...` 账号管理令牌不能替代这里的服务 API Key。
+上图来自固定版本的脱敏 Ace 控制台截图，2026-10-18 复用于同一取 Key 流程；不是 Cline 内授权完成图，也不套用 Dify 安装步骤。复制原始 Token 字符串，不含引号、空格、`Bearer ` 或图片中的遮挡字符。`platform-...` 账号管理令牌不能替代这里的服务 API Key。
 
 ### 3. 在 Cline 填写 Token
 
