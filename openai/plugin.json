@@ -1,0 +1,95 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ace-suno",
+  "version": "2026.1207.1",
+  "description": "Generate songs and instrumentals with Suno from a music brief or your own lyrics. Extend an existing track and retrieve its status, track details, and finished audio links through your Ace Data Cloud account.",
+  "author": {
+    "name": "Ace Data Cloud",
+    "url": "https://platform.acedata.cloud"
+  },
+  "homepage": "https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329",
+  "repository": "https://github.com/AceDataCloud/SunoMCP",
+  "license": "MIT",
+  "keywords": [
+    "suno",
+    "music generation",
+    "songwriting",
+    "lyrics",
+    "instrumental"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Suno",
+        "shortDescription": "Create and extend songs",
+        "longDescription": "Turn a description or your own lyrics into music. Choose a model and musical style, create an instrumental or a song with vocals, or extend an existing track. Use the original task ID to check progress and get audio links when the tracks are ready. Connect an Ace Data Cloud account with Suno access.",
+        "developerName": "Ace Data Cloud",
+        "category": "Creativity",
+        "websiteURL": "https://platform.acedata.cloud/services/f2b646d8-3cfd-46ef-969a-1ea9eebde329?utm_source=openai&utm_medium=referral&utm_campaign=evergreen",
+        "supportURL": "https://platform.acedata.cloud/support",
+        "privacyPolicyURL": "https://platform.acedata.cloud/privacy",
+        "termsOfServiceURL": "https://platform.acedata.cloud/terms",
+        "defaultPrompt": [
+          "Create an original instrumental piano piece about sunrise.",
+          "Help me choose a model and format my own lyrics for a song.",
+          "Check my existing music task and return links to the completed tracks."
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Explore model choices",
+              "prompt": "Which song models can I use?",
+              "tools_triggered": "suno_list_models",
+              "expected_behavior": "Show the supported models and differences without generating audio."
+            },
+            {
+              "description": "Prepare lyrics",
+              "prompt": "How should I mark a verse and chorus in my original lyrics? Show the Suno format guide.",
+              "tools_triggered": "suno_get_lyric_format_guide",
+              "expected_behavior": "Return the supported section format without starting a task."
+            },
+            {
+              "description": "Choose an editing action",
+              "prompt": "Which Suno actions let me extend a track or separate its vocals?",
+              "tools_triggered": "suno_list_actions",
+              "expected_behavior": "Describe the actions without submitting an edit."
+            },
+            {
+              "description": "Generate an original track",
+              "prompt": "Use my connected account to generate one original instrumental piano piece about sunrise. I authorize this generation.",
+              "tools_triggered": "suno_generate_music",
+              "expected_behavior": "Submit one authorized generation and return its task ID or completed tracks. Preserve the ID for subsequent lookups. A failed generation is not a passing result."
+            },
+            {
+              "description": "Retrieve a completed reviewer-owned sample. Replace <TASK_ID> in the prompt with the original ID supplied in the private reviewer instructions.",
+              "prompt": "My completed Suno task ID is <TASK_ID>. Check it and return the audio links to its finished tracks.",
+              "tools_triggered": "suno_get_task",
+              "expected_behavior": "Look up the supplied task ID once. Return its completed status and working track links without starting a new generation."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The user wants title ideas only. Brainstorm in chat without starting a generation.",
+              "prompt": "Suggest three song titles from your own ideas. Keep this in chat and do not start a music task."
+            },
+            {
+              "description": "The task lookup needs an ID. Ask for the original task ID without submitting another song.",
+              "prompt": "Check the status of an earlier song. I have not supplied its ID in this chat."
+            },
+            {
+              "description": "The plugin cannot publish to a streaming profile. Explain that limitation without submitting or uploading music.",
+              "prompt": "Publish this song to my Spotify artist profile."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Adds music generation, track extension, and retrieval of completed audio through the hosted Suno connection."
+      }
+    }
+  }
+}

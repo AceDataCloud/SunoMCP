@@ -1,9 +1,10 @@
 """Informational tools for Suno API."""
 
 from core.server import mcp
+from core.tool_annotations import READ
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def suno_list_models() -> str:
     """List the Suno song models and their input limits."""
     return """Available Suno Models:
@@ -23,7 +24,7 @@ for new requests, and use variation_category normal (default), subtle or high.
 """
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def suno_list_actions() -> str:
     """List all available Suno API actions and corresponding tools.
 
@@ -127,7 +128,7 @@ Additional operations:
 """
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def suno_get_lyric_format_guide() -> str:
     """Get guidance on formatting lyrics for Suno music generation.
 

@@ -7,6 +7,8 @@ on:
       - 'claude/**'
       - '.claude-plugin/**'
       - '.github/workflows/claude-plugin.yml'
+      - 'openai/**'
+      - '.github/workflows/openai-plugin.yml'
   workflow_dispatch:
 
 jobs:

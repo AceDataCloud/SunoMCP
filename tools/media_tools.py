@@ -8,10 +8,11 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import CREATE, READ_PUBLIC_AUDIO, WRITE_WITH_CALLBACK
 from core.utils import format_audio_result
 
 
-@mcp.tool()
+@mcp.tool(annotations=CREATE)
 async def suno_get_mp4(
     audio_id: Annotated[
         str,
@@ -37,7 +38,7 @@ async def suno_get_mp4(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=CREATE)
 async def suno_get_timing(
     audio_id: Annotated[
         str,
@@ -61,7 +62,7 @@ async def suno_get_timing(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ_PUBLIC_AUDIO)
 async def suno_check_audio_availability(
     audio_id: Annotated[
         UUID | None,
@@ -84,7 +85,7 @@ async def suno_check_audio_availability(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_extract_vocals(
     audio_id: Annotated[
         str,
@@ -139,7 +140,7 @@ async def suno_extract_vocals(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_get_wav(
     audio_id: Annotated[
         str,
@@ -171,7 +172,7 @@ async def suno_get_wav(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_get_mp3(
     audio_id: Annotated[
         str,
@@ -203,7 +204,7 @@ async def suno_get_mp3(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_get_midi(
     audio_id: Annotated[
         str,

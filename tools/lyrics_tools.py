@@ -6,11 +6,12 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import CREATE
 from core.types import DEFAULT_LYRICS_MODEL, LyricsModel
 from core.utils import format_lyrics_result
 
 
-@mcp.tool()
+@mcp.tool(annotations=CREATE)
 async def suno_generate_lyrics(
     prompt: Annotated[
         str,

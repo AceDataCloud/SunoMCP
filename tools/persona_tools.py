@@ -7,10 +7,11 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import CREATE, READ, REMOVE
 from core.utils import format_persona_result
 
 
-@mcp.tool()
+@mcp.tool(annotations=CREATE)
 async def suno_create_persona(
     audio_id: Annotated[
         str,
@@ -86,7 +87,7 @@ async def suno_create_persona(
     return format_persona_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def suno_list_personas(
     user_id: Annotated[
         str,
@@ -123,7 +124,7 @@ async def suno_list_personas(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool()
+@mcp.tool(annotations=REMOVE)
 async def suno_delete_persona(
     persona_id: Annotated[
         str,

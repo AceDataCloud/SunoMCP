@@ -6,6 +6,7 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import WRITE_WITH_CALLBACK
 from core.types import (
     DEFAULT_MODEL,
     ReplaceSectionResultMode,
@@ -17,7 +18,7 @@ from core.types import (
 from core.utils import format_audio_result
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_generate_music(
     prompt: Annotated[
         str,
@@ -83,7 +84,7 @@ async def suno_generate_music(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_generate_custom_music(
     lyric: Annotated[
         str,
@@ -230,7 +231,7 @@ async def suno_generate_custom_music(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_extend_music(
     audio_id: Annotated[
         str,
@@ -300,7 +301,7 @@ async def suno_extend_music(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_cover_music(
     audio_id: Annotated[
         str,
@@ -381,7 +382,7 @@ async def suno_cover_music(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_concat_music(
     audio_id: Annotated[
         str,
@@ -417,7 +418,7 @@ async def suno_concat_music(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_generate_with_persona(
     audio_id: Annotated[
         str,
@@ -472,7 +473,7 @@ async def suno_generate_with_persona(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_remaster_music(
     audio_id: Annotated[
         str,
@@ -517,7 +518,7 @@ async def suno_remaster_music(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_stems_music(
     audio_id: Annotated[
         str,
@@ -552,7 +553,7 @@ async def suno_stems_music(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_replace_section(
     audio_id: Annotated[
         str,
@@ -662,7 +663,7 @@ async def suno_replace_section(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_upload_extend(
     audio_id: Annotated[
         str,
@@ -723,7 +724,7 @@ async def suno_upload_extend(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_upload_cover(
     audio_id: Annotated[
         str,
@@ -791,7 +792,7 @@ async def suno_upload_cover(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_mashup_music(
     mashup_audio_ids: Annotated[
         list[str],
@@ -858,7 +859,7 @@ async def suno_mashup_music(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_all_stems_music(
     audio_id: Annotated[
         str,
@@ -892,7 +893,7 @@ async def suno_all_stems_music(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_generate_with_persona_vox(
     audio_id: Annotated[
         str,
@@ -945,7 +946,7 @@ async def suno_generate_with_persona_vox(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_underpainting(
     audio_id: Annotated[
         str,
@@ -1000,7 +1001,7 @@ async def suno_underpainting(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_overpainting(
     audio_id: Annotated[
         str,
@@ -1055,7 +1056,7 @@ async def suno_overpainting(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_samples_music(
     audio_id: Annotated[
         str,
@@ -1115,7 +1116,7 @@ async def suno_samples_music(
     return format_audio_result(result)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_generate_inspo(
     audio_urls: Annotated[
         list[str],

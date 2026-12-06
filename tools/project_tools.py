@@ -8,10 +8,11 @@ from pydantic import Field
 from core.client import client
 from core.project_types import SunoProjectRequest
 from core.server import mcp
+from core.tool_annotations import WRITE_WITH_CALLBACK
 from core.utils import format_audio_result
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_manage_project(
     request: SunoProjectRequest,
     idempotency_key: Annotated[

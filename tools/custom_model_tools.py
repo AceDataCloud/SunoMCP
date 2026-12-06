@@ -7,10 +7,11 @@ from pydantic import Field
 
 from core.client import client
 from core.server import mcp
+from core.tool_annotations import READ, REMOVE, WRITE_WITH_CALLBACK
 from core.types import VocalGender
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_create_custom_model(
     name: Annotated[
         str,
@@ -50,7 +51,7 @@ async def suno_create_custom_model(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def suno_get_custom_model(
     model_id: Annotated[
         str,
@@ -62,7 +63,7 @@ async def suno_get_custom_model(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool()
+@mcp.tool(annotations=READ)
 async def suno_list_custom_models(
     limit: Annotated[
         int,
@@ -90,7 +91,7 @@ async def suno_list_custom_models(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool()
+@mcp.tool(annotations=WRITE_WITH_CALLBACK)
 async def suno_generate_with_custom_model(
     model_id: Annotated[
         str,
@@ -153,7 +154,7 @@ async def suno_generate_with_custom_model(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool()
+@mcp.tool(annotations=REMOVE)
 async def suno_archive_custom_model(
     model_id: Annotated[
         str,

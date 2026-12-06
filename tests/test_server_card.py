@@ -45,3 +45,23 @@ async def test_http_server_card_matches_configured_auth_and_tools(
     card = response.json()
     assert card["authentication"] == {"required": True, "schemes": expected_schemes}
     assert card["tools"] == registered_tool_cards(server.mcp)
+
+
+@pytest.mark.asyncio
+async def test_tools_list_describes_side_effects():
+    advertised = {tool.name: tool for tool in await mcp.list_tools()}
+    for tool in advertised.values():
+        assert tool.annotations is not None, tool.name
+        hints = tool.annotations.model_dump(exclude_none=True)
+        assert {"readOnlyHint", "destructiveHint", "openWorldHint"} <= hints.keys(), tool.name
+        if "callback_url" in tool.inputSchema.get("properties", {}):
+            assert not hints["readOnlyHint"] and hints["openWorldHint"] and hints["destructiveHint"]
+
+    for name in ("suno_list_models", "suno_get_task", "suno_get_tasks_batch", "suno_list_personas"):
+        assert advertised[name].annotations.readOnlyHint
+        assert not advertised[name].annotations.destructiveHint
+    for name in ("suno_delete_persona", "suno_archive_custom_model", "suno_manage_project"):
+        assert advertised[name].annotations.destructiveHint
+        assert not advertised[name].annotations.readOnlyHint
+    assert not advertised["suno_get_mp4"].annotations.readOnlyHint  # Starts a conversion task.
+    assert advertised["suno_create_voice"].annotations.openWorldHint  # Fetches a supplied URL.

@@ -1,0 +1,41 @@
+name: Build OpenAI plugin
+description: Validate and package a service's remote MCP for the OpenAI Plugins portal
+outputs:
+  directory:
+    description: Directory containing the ZIP and checksum
+    value: ${{ steps.build.outputs.directory }}
+runs:
+  using: composite
+  steps:
+    - name: Validate manifest and hosted MCP configuration
+      shell: bash
+      run: |
+        schemas=https://agent-plugins.org/schemas/1.0.0
+        check() {
+          pipx run --spec check-jsonschema==0.40.0 check-jsonschema --schemafile "$1" "$2"
+        }
+        check "$schemas/plugin.schema.json" openai/plugin.json
+        # OpenAI documents per-server OAuth extensions separately from the 1.0.0
+        # transport schema. Validate the original document, including every server field.
+        schema=$(mktemp -d "$RUNNER_TEMP/openai-schema.XXXXXXXX")/mcp.json
+        curl --fail --silent --show-error --location --retry 3 "$schemas/mcp.schema.json" |
+          jq '.["$defs"].streamableHttpServer.properties.extensions //= {"type":"object"}' > "$schema"
+        check "$schema" openai/mcp.json
+    - name: Build package
+      id: build
+      shell: bash
+      run: |
+        output=$(mktemp -d "$RUNNER_TEMP/openai-plugin.XXXXXXXX")
+        python3 "$GITHUB_ACTION_PATH/build.py" . "$output"
+        echo "directory=$output" >> "$GITHUB_OUTPUT"
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 24
+    - name: Install the built ZIP in a fresh Codex catalog
+      shell: bash
+      env:
+        OUTPUT: ${{ steps.build.outputs.directory }}
+      run: |
+        npm install --prefix "$RUNNER_TEMP/codex-cli" @openai/codex@0.172.0
+        PATH="$RUNNER_TEMP/codex-cli/node_modules/.bin:$PATH" \
+          python3 "$GITHUB_ACTION_PATH/verify_install.py" "$OUTPUT"/*.zip

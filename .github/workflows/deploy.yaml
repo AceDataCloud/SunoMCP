@@ -12,6 +12,8 @@ on:
       - CHANGELOG.md
       - LICENSE
       - ".github/ISSUE_TEMPLATE/**"
+      - 'openai/**'
+      - '.github/workflows/openai-plugin.yml'
 jobs:
   run:
     runs-on: ubuntu-latest

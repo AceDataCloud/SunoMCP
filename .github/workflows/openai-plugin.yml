@@ -1,0 +1,30 @@
+name: Release Suno for OpenAI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'openai/**'
+      - 'vscode/icon.png'
+      - 'LICENSE'
+      - '.github/workflows/openai-plugin.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: openai-plugin-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'AceDataCloud/SunoMCP' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - id: package
+        uses: ./openai/ci
+      - name: Publish the verified ZIP to this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTPUT: ${{ steps.package.outputs.directory }}
+        run: bash openai/ci/release.sh "$OUTPUT"
