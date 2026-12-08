@@ -15,6 +15,10 @@ A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for AI 
 
 Generate AI music, lyrics, and manage audio projects directly from Claude, VS Code, or any MCP-compatible client.
 
+## Langflow
+
+Install the [native Langflow components](https://github.com/AceDataCloud/MCPs/blob/main/suno/langflow/README.md) for saved canvas workflows. Agent flows can also connect this MCP server through Langflow’s MCP Tools component.
+
 ## Use Suno in Gemini CLI
 
 Install the extension with `gemini extensions install https://github.com/AceDataCloud/SunoMCP`. In an interactive Gemini CLI session, run `/mcp auth suno`. Sign in to Ace Data Cloud in your browser and approve access. Return to the session and run `/mcp list` to confirm the connection.

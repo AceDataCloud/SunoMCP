@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.langflow.org/extension/v1.json",
+  "id": "lfx-acedatacloud-suno",
+  "version": "0.1.12",
+  "name": "Suno by Ace Data Cloud",
+  "description": "Suno by Ace Data Cloud: generation and same-task retrieval for Langflow",
+  "lfx": {
+    "compat": [
+      "1"
+    ]
+  },
+  "bundles": [
+    {
+      "name": "ace_suno",
+      "path": "components/acedatacloud",
+      "display_name": "Suno by Ace Data Cloud",
+      "icon": "Music"
+    }
+  ],
+  "capabilities": {
+    "requiresCredentials": true
+  }
+}

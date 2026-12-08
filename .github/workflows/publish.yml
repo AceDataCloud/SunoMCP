@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths-ignore:
+      - 'langflow/**'
       - 'github-copilot/**'
       - '.github/plugin/marketplace.json'
       - '.github/workflows/github-copilot-plugin.yml'

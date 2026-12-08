@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.31,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lfx-acedatacloud-suno"
+version = "0.1.12"
+description = "Suno by Ace Data Cloud: generation and same-task retrieval for Langflow"
+readme = "README.md"
+requires-python = ">=3.10,<3.15"
+license = "MIT"
+authors = [{name = "Ace Data Cloud", email = "dev@acedata.cloud"}]
+keywords = ["langflow", "lfx", "suno", "acedatacloud"]
+dependencies = ["lfx>=1.12.5,<2", "httpx>=0.24,<1"]
+
+[project.urls]
+Homepage = "https://platform.acedata.cloud?utm_source=pypi&utm_medium=referral&utm_campaign=evergreen"
+Documentation = "https://github.com/AceDataCloud/SunoMCP/tree/main/langflow#readme"
+Repository = "https://github.com/AceDataCloud/SunoMCP/tree/main/langflow"
+
+[project.entry-points."langflow.extensions"]
+lfx-acedatacloud-suno = "lfx_acedatacloud_suno"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lfx_acedatacloud_suno"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE", "/pyproject.toml"]
