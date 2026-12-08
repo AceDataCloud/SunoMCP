@@ -1,5 +1,7 @@
 # Suno
 
+Using FastGPT? [Install Suno and run your first workflow](https://github.com/AceDataCloud/MCPs/blob/main/suno/fastgpt/README.md) · [中文图文教程](https://github.com/AceDataCloud/MCPs/blob/main/suno/fastgpt/README_zh_CN.md)
+
 [简体中文安装与首用指南](https://github.com/AceDataCloud/SunoMCP/blob/main/readme/README_zh_Hans.md)
 
 <!-- mcp-name: io.github.AceDataCloud/mcp-suno -->
