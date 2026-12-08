@@ -12,6 +12,7 @@ import sys
 from importlib import metadata
 
 from dotenv import load_dotenv
+from pydantic import AnyHttpUrl
 
 # Load environment variables before importing other modules
 load_dotenv()
@@ -224,6 +225,12 @@ Environment Variables:
             # clients are both supported on the same endpoint.
             for sse_route in mcp.sse_app().routes:
                 routes.append(sse_route)
+            # Keep the legacy SSE metadata at the issuer root. Advertise the
+            # exact resource URI used by Streamable HTTP clients (RFC 9728).
+            if mcp.settings.auth:
+                mcp.settings.auth.resource_server_url = AnyHttpUrl(
+                    f"{str(mcp.settings.auth.issuer_url).rstrip('/')}{mcp.settings.streamable_http_path}"
+                )
             routes.append(Mount("/", app=mcp.streamable_http_app()))
 
             app = Starlette(routes=routes, lifespan=lifespan)
