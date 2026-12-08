@@ -1,0 +1,76 @@
+name: Release Suno for GitHub Copilot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'github-copilot/**'
+      - '.github/plugin/marketplace.json'
+      - '.github/workflows/github-copilot-plugin.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.repository == 'AceDataCloud/SunoMCP' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-copilot-plugin-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install the synced plugin into an isolated Copilot CLI
+        env:
+          COPILOT_HOME: ${{ runner.temp }}/copilot-home
+          COPILOT_CACHE_HOME: ${{ runner.temp }}/copilot-cache
+        run: |
+          npm install --global @github/copilot@1.0.98
+          name=$(jq -er .name github-copilot/plugin.json)
+          market=$(jq -er .name .github/plugin/marketplace.json)
+          copilot plugin marketplace add "$PWD"
+          copilot plugin install "$name@$market"
+          copilot mcp list --json > "$RUNNER_TEMP/copilot-mcp.json"
+          server=$(jq -er '.mcpServers | keys | .[]' github-copilot/mcp.json)
+          jq -e --arg name "$name" --arg server "$server" '.mcpServers[$server] | .source == "plugin" and .sourcePlugin == $name' "$RUNNER_TEMP/copilot-mcp.json"
+      - name: Upload, verify and publish the plugin ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          name=$(jq -er .name github-copilot/plugin.json)
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' github-copilot/plugin.json)
+          title=$(jq -er .name github-copilot/plugin.json)
+          tag="github-copilot-v$version"
+          archive="$name-$version.zip"
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            git diff --exit-code "$tag" "$GITHUB_SHA" -- github-copilot
+            source=$(git rev-parse "$tag^{commit}")
+          else
+            source=$GITHUB_SHA
+          fi
+          git archive --format=zip --mtime=2000-01-01T00:00:00Z -o "$RUNNER_TEMP/$archive" "$source:github-copilot"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$source" --latest=false \
+              --draft --title "$title for GitHub Copilot $version" \
+              --notes "GitHub Copilot plugin for the [$title MCP](https://github.com/$GITHUB_REPOSITORY/tree/$source/github-copilot)."
+          fi
+          release=$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets,isDraft,targetCommitish)
+          if jq -e '.isDraft' <<< "$release" >/dev/null; then
+            draft_target=$(jq -r .targetCommitish <<< "$release")
+            git diff --exit-code "$draft_target" "$source" -- github-copilot
+            if ! jq -e --arg name "$archive" 'any(.assets[]; .name == $name)' <<< "$release" >/dev/null; then
+              gh release upload "$tag" "$RUNNER_TEMP/$archive" --repo "$GITHUB_REPOSITORY"
+            fi
+          fi
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$archive" --dir "$RUNNER_TEMP/readback"
+          cmp "$RUNNER_TEMP/$archive" "$RUNNER_TEMP/readback/$archive"
+          if jq -e '.isDraft' <<< "$release" >/dev/null; then
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --latest=false
+          fi
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft | grep -Fx false

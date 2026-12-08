@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "suno-by-ace-data-cloud",
+  "version": "2026.1208.0",
+  "description": "Check PCM WAV playback fixtures for sample rate, channels, duration and truncation. Look up existing Suno audio tasks or generate a new track when requested.",
+  "author": {
+    "name": "Ace Data Cloud",
+    "url": "https://github.com/AceDataCloud"
+  },
+  "repository": "https://github.com/AceDataCloud/SunoMCP",
+  "homepage": "https://github.com/AceDataCloud/SunoMCP/tree/main/github-copilot",
+  "license": "MIT",
+  "keywords": [
+    "suno",
+    "music",
+    "audio",
+    "copilot",
+    "acedatacloud"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "acedatacloud-suno-copilot",
+  "owner": {
+    "name": "Ace Data Cloud"
+  },
+  "plugins": [
+    {
+      "name": "suno-by-ace-data-cloud",
+      "source": "./github-copilot",
+      "version": "2026.1208.0",
+      "description": "Check PCM WAV playback fixtures for sample rate, channels, duration and truncation. Look up existing Suno audio tasks or generate a new track when requested."
+    }
+  ]
+}
