@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "suno",
-      "version": "2026.1208.1",
+      "version": "2026.1208.2",
       "description": "Generate music with Suno, look up existing audio tasks, and validate local PCM WAV playback fixtures for sample rate, channels, duration and truncation.",
       "author": {
         "name": "Ace Data Cloud",
