@@ -1,18 +1,10 @@
 # Suno：中文安装与首用指南
 
-在 FastGPT 中使用 Suno？[查看插件安装、密钥配置和工作流图文教程](https://github.com/AceDataCloud/MCPs/blob/main/suno/fastgpt/README_zh_CN.md)。
-
-[English](https://github.com/AceDataCloud/SunoMCP/blob/main/README.md)
-
 本集成由 **Ace Data Cloud** 提供，可在支持 MCP 的客户端中使用 Suno 的音乐生成、歌词、翻唱和任务结果。它不是模型厂商官方出品或背书的应用。
 
-更新日期：2026-10-19。品牌标题、图标、指南入口和中英文本已随 [源码 PR #983](https://github.com/AceDataCloud/MCPs/pull/983) 合并并镜像；本服务官方条目和匹配 PyPI 包已读回 `2026.10.18.2`。这证明公开发布，不证明所有客户端普通安装或生成终态已验收。
+远程 MCP 地址为 `https://suno.mcp.acedata.cloud/mcp`。支持 OAuth 的客户端可直接用此地址登录授权。使用应用密钥或本地 stdio 时，见[连接配置](#3-在客户端填写连接与-token)。
 
-## 在 Gemini CLI 中使用 Suno
-
-运行 `gemini extensions install https://github.com/AceDataCloud/SunoMCP`。在 Gemini CLI 会话中运行 `/mcp auth suno`，在浏览器登录 Ace Data Cloud 并授权。返回同一会话，运行 `/mcp list` 确认已连接。生成后保存任务 ID，查询原任务获取成品。
-
-已有安装可先运行 `gemini extensions list`，找到此仓库对应的已安装名称，然后运行 `gemini extensions update <已安装名称>`，并开启新会话。升级后运行 `/mcp auth suno` 为新名称的连接授权。
+[English](https://github.com/AceDataCloud/SunoMCP/blob/main/README.md) · [首次验证](#4-先免费检查连接再决定是否生成) · [客户端接入](#客户端接入)
 
 ## 1. 从官方目录找到单服务入口
 
@@ -23,6 +15,8 @@ Registry 是目录，不是运行工具的聊天软件，也没有统一的“�
 官方条目的 Website 已读回为带来源标签的公共指南；若看到页脚 Local，它表示当前网站同源模式，并非强制访问 localhost。本文不放无法匿名访问的内部报告图；实际客户端截图参考在第3节，不能冒充本服务已安装。
 
 ## 2. 注册/登录并取得专用 API Token
+
+本节适用于使用应用密钥的读者。使用远程 OAuth 时，可直接[配置客户端连接](#3-在客户端填写连接与-token)。
 
 1. 打开 [Ace Data Cloud → Applications](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen)，注册或登录。
 2. 进入 **General application**。通用应用可访问账户已开通的服务；单服务应用 Key 的范围限于该应用。
@@ -86,6 +80,20 @@ Registry 是目录，不是运行工具的聊天软件，也没有统一的“�
 | 任务 pending / 媒体空 | 查询原任务 ID；不提交新生成。 |
 | 任务失败或5xx | 检查原 task/trace 与请求历史后再决定是否重试，避免重复扣费。 |
 
+## 客户端接入
+
+### FastGPT
+
+[查看插件安装、密钥配置和工作流图文教程](https://github.com/AceDataCloud/MCPs/blob/main/suno/fastgpt/README_zh_CN.md)。
+
+### 在 Gemini CLI 中使用 Suno
+
+运行 `gemini extensions install https://github.com/AceDataCloud/SunoMCP`。在 Gemini CLI 会话中运行 `/mcp auth suno`，在浏览器登录 Ace Data Cloud 并授权。返回同一会话，运行 `/mcp list` 确认已连接。生成后保存任务 ID，查询原任务获取成品。
+
+已有安装可先运行 `gemini extensions list`，找到此仓库对应的已安装名称，然后运行 `gemini extensions update <已安装名称>`，并开启新会话。升级后运行 `/mcp auth suno` 为新名称的连接授权。
+
 ## 证据与边界
 
 本页是中文首用说明，不是已完成的客户端 UI 验收或真实付费效果报告。官方目录公开、包发行、普通安装、客户端调用、终态媒体、唯一账单、注册付费归因必须分别验证；测试与截图参考不能互相替代。
+
+更新日期：2026-10-19。品牌标题、图标、指南入口和中英文本已随 [源码 PR #983](https://github.com/AceDataCloud/MCPs/pull/983) 合并并镜像；本服务官方条目和匹配 PyPI 包已读回 `2026.10.18.2`。这证明公开发布，不证明所有客户端普通安装或生成终态已验收。
