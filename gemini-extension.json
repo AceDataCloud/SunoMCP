@@ -1,6 +1,6 @@
 {
   "name": "suno-by-ace-data-cloud",
-  "version": "2026.12.8",
+  "version": "2026.12.8.2",
   "description": "Suno music generation, custom songs, lyrics guidance, covers and same-task results via Ace Data Cloud. Independent integration, not Suno official.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
