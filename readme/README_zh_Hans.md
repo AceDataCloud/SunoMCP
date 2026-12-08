@@ -6,6 +6,10 @@
 
 更新日期：2026-10-19。品牌标题、图标、指南入口和中英文本已随 [源码 PR #983](https://github.com/AceDataCloud/MCPs/pull/983) 合并并镜像；本服务官方条目和匹配 PyPI 包已读回 `2026.10.18.2`。这证明公开发布，不证明所有客户端普通安装或生成终态已验收。
 
+## 在 Gemini CLI 中使用 Suno
+
+运行 `gemini extensions install https://github.com/AceDataCloud/SunoMCP`。登录 [Ace 应用控制台](https://platform.acedata.cloud/console/applications?utm_source=gemini-cli&utm_medium=referral&utm_campaign=evergreen)，在通用应用中复制有 Suno 权限的 API Key，填入扩展的敏感凭据提示，然后运行 `gemini mcp list` 检查连接。 生成后保存任务 ID，查询原任务获取成品。
+
 ## 1. 从官方目录找到单服务入口
 
 打开 [Suno 的官方 MCP Registry 条目](https://registry.modelcontextprotocol.io/?q=io.github.AceDataCloud%2Fmcp-suno)，确认名称为 `io.github.AceDataCloud/mcp-suno`。可直接搜索 `suno`；官方当前按名称子串搜索，显示标题不等于搜索别名。 展开条目，在 **Packages** 查看 `mcp-suno`，在 **Remotes** 查看 `https://suno.mcp.acedata.cloud/mcp`。
