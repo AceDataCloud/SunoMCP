@@ -8,7 +8,9 @@
 
 ## 在 Gemini CLI 中使用 Suno
 
-运行 `gemini extensions install https://github.com/AceDataCloud/SunoMCP`。在 Gemini CLI 会话中运行 `/mcp auth suno-by-ace-data-cloud`，在浏览器登录 Ace Data Cloud 并授权。返回同一会话，运行 `/mcp list` 确认已连接。已从此仓库安装的用户可执行 `gemini extensions update suno-by-ace-data-cloud` 后开启新会话。 生成后保存任务 ID，查询原任务获取成品。
+运行 `gemini extensions install https://github.com/AceDataCloud/SunoMCP`。在 Gemini CLI 会话中运行 `/mcp auth suno`，在浏览器登录 Ace Data Cloud 并授权。返回同一会话，运行 `/mcp list` 确认已连接。生成后保存任务 ID，查询原任务获取成品。
+
+已有安装可先运行 `gemini extensions list`，找到此仓库对应的已安装名称，然后运行 `gemini extensions update <已安装名称>`，并开启新会话。升级后运行 `/mcp auth suno` 为新名称的连接授权。
 
 ## 1. 从官方目录找到单服务入口
 

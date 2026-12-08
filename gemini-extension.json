@@ -1,10 +1,10 @@
 {
-  "name": "suno-by-ace-data-cloud",
-  "version": "2026.12.8.3",
-  "description": "Suno music generation, custom songs, lyrics guidance, covers and same-task results via Ace Data Cloud. Independent integration, not Suno official.",
+  "name": "suno",
+  "version": "2026.12.8.4",
+  "description": "Generate Suno songs, extend or cover a track, and retrieve the original music task.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
-    "suno-by-ace-data-cloud": {
+    "suno": {
       "httpUrl": "https://suno.mcp.acedata.cloud/mcp",
       "includeTools": [
         "suno_list_models",

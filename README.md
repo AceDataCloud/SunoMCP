@@ -16,11 +16,13 @@ Generate AI music, lyrics, and manage audio projects directly from Claude, VS Co
 
 ## Use Suno in Gemini CLI
 
-Install the extension with `gemini extensions install https://github.com/AceDataCloud/SunoMCP`. In an interactive Gemini CLI session, run `/mcp auth suno-by-ace-data-cloud`. Sign in to Ace Data Cloud in your browser and approve access. Return to the session and run `/mcp list` to confirm the connection.
+Install the extension with `gemini extensions install https://github.com/AceDataCloud/SunoMCP`. In an interactive Gemini CLI session, run `/mcp auth suno`. Sign in to Ace Data Cloud in your browser and approve access. Return to the session and run `/mcp list` to confirm the connection.
 
-For an existing installation from this repository, run `gemini extensions update suno-by-ace-data-cloud` and start a new session. The first reference check calls `suno_list_models`.
+The first reference check calls `suno_list_models`.
 
 Inside Gemini CLI, run `/suno-check` for a read-only reference check. Generation uses your application’s Credits. Submit once, save the task ID and retrieve the original task for the result.
+
+To upgrade an existing installation, run `gemini extensions list`, find the installed name for this repository, then run `gemini extensions update <installed-name>` and start a new session.After upgrading, authorize the renamed connection with `/mcp auth suno`.
 
 ## Generate your first song
 
