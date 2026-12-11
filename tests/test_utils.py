@@ -107,6 +107,7 @@ class TestFormatTaskResult:
         result = format_task_result(
             {
                 "id": "complete-task",
+                "finished_at": 1714200010,
                 "state": "",
                 "response": {
                     "success": True,
@@ -121,6 +122,20 @@ class TestFormatTaskResult:
         assert guidance["should_poll"] is False
         assert guidance["terminal_state_reached"] is True
         assert guidance["recommended_action"] == "stop"
+
+    def test_flat_failure_and_reported_progress_keep_their_states(self):
+        for task, state, should_poll in (
+            ({"state": "cancelled"}, "cancelled", False),
+            ({"state": "processing", "response": {"success": True}}, "processing", True),
+            ({"state": "failed", "response": {"success": False}}, "pending", True),
+            ({"state": "error", "finished_at": 2, "response": {"success": True}}, "error", False),
+        ):
+            guidance = json.loads(format_task_result({"id": "original", **task}))[
+                "mcp_task_polling"
+            ]
+            assert guidance["state"] == state
+            assert guidance["should_poll"] is should_poll
+            assert guidance["is_complete"] is False
 
     def test_all_stems_labels_two_distinct_candidate_sets(self):
         names = [
@@ -174,6 +189,7 @@ class TestFormatTaskResult:
         result = format_task_result(
             {
                 "id": "failed-task",
+                "finished_at": 1714200010,
                 "state": "",
                 "response": {
                     "success": False,

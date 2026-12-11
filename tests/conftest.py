@@ -83,6 +83,7 @@ def mock_task_response():
     return {
         "id": "task-123",
         "created_at": 1705788000.0,
+        "finished_at": 1705788100.0,
         "request": {
             "action": "generate",
             "prompt": "A test song",

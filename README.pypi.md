@@ -278,7 +278,9 @@ requires only the fields applicable to that operation.
 2. Save complete state, upload material, or add tracks using the current version.
 3. For generation, supply a source audio ID and a completed project render audio ID.
    Source ranges use seconds; project timeline ranges use beats.
-4. Poll accepted task IDs with `suno_get_task` until `finished_at` is set and
+4. Poll the original accepted task ID with `suno_get_task`. A missing or null
+   `finished_at` means the task is pending, including when a preview or early
+   success flag is present. Wait until `finished_at` is set and
    inspect `response.success`. Generating candidates does not modify the project.
 5. Choose a candidate and explicitly commit it to a track, then render with the
    latest version. Candidate playback alone does not prove a project is renderable.

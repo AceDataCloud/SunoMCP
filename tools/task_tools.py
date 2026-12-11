@@ -10,7 +10,7 @@ from pydantic import Field
 from core.client import client
 from core.server import mcp
 from core.tool_annotations import READ
-from core.utils import format_task_result
+from core.utils import task_result_with_guidance
 
 
 def _task_key(value: str) -> str:
@@ -46,9 +46,8 @@ async def suno_get_task(
     - 'complete': Generation finished successfully
     - 'failed': Generation failed (check error message)
 
-    The API may omit its top-level state. The MCP normalizes response.success=true to
-    complete and response.success=false to failed; responses without a success field
-    remain pending.
+    A missing or null finished_at means the task is still pending. After completion,
+    inspect response.success and preserve the endpoint-specific output or error.
 
     Returns:
         Task status and generated audio information including URLs, title, lyrics, and task timing metadata.
@@ -65,25 +64,11 @@ async def suno_get_task(
                 "message": "No task was returned. Check the original ID and application access before retrying.",
             }
         )
-    # Throttle polling: sleep 5s for incomplete tasks so LLM clients
-    # don't burn through poll attempts in seconds.
-    raw_response = result.get("response")
-    response = raw_response if isinstance(raw_response, dict) else {}
-    unfinished = "finished_at" in result and result["finished_at"] is None
-    is_complete = not unfinished and response.get("success") is True
-    is_failed = not unfinished and (
-        response.get("success") is False
-        or str(result.get("state", "")).lower()
-        in {
-            "failed",
-            "error",
-            "cancelled",
-            "canceled",
-        }
-    )
-    if not is_complete and not is_failed:
+    formatted = task_result_with_guidance(result)
+    # Match the single-lookup delay to the same decision used in the batch formatter.
+    if formatted.get("mcp_task_polling", {}).get("should_poll"):
         await asyncio.sleep(5)
-    return format_task_result(result)
+    return json.dumps(formatted, ensure_ascii=False, indent=2)
 
 
 @mcp.tool(annotations=READ)
@@ -103,8 +88,8 @@ async def suno_get_tasks_batch(
     - You want to get status of several songs at once
     - You're tracking a batch of generations
 
-    The MCP treats response.success=true as complete and response.success=false as
-    failed when the API omits its top-level state.
+    For each task, a missing or null finished_at means the task is still pending.
+    A finished task carries its endpoint-specific result or error in response.
     IDs not returned by the API are listed separately when returned records can
     be identified. Otherwise unmatched IDs are reported without claiming failure.
 
@@ -123,7 +108,7 @@ async def suno_get_tasks_batch(
     if not isinstance(items, list):
         return json.dumps(payload, ensure_ascii=False, indent=2)
     payload["items"] = [
-        json.loads(format_task_result(item)) if isinstance(item, dict) else item for item in items
+        task_result_with_guidance(item) if isinstance(item, dict) else item for item in items
     ]
     if "items" in result and not result.get("error") and result.get("success") is not False:
         # Null and empty objects are placeholders for missing tasks. Any other

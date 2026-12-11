@@ -13,6 +13,7 @@ class TestGetTaskTool:
     async def test_success_response_without_state_does_not_sleep(self):
         task = {
             "id": "complete-task",
+            "finished_at": 1714200010,
             "state": "",
             "response": {"success": True, "data": [{"id": "audio-1"}]},
         }
@@ -30,6 +31,7 @@ class TestGetTaskTool:
     async def test_failed_response_does_not_sleep(self):
         task = {
             "id": "failed-task",
+            "finished_at": 1714200010,
             "state": "",
             "response": {
                 "success": False,
@@ -53,6 +55,7 @@ class TestGetTaskTool:
             "items": [
                 {
                     "id": "complete-task",
+                    "finished_at": 1714200010,
                     "state": "",
                     "response": {
                         "success": True,
@@ -79,6 +82,7 @@ class TestGetTaskTool:
             "items": [
                 {
                     "id": "failed-task",
+                    "finished_at": 1714200010,
                     "state": "",
                     "response": {
                         "success": False,
@@ -103,10 +107,12 @@ async def test_batch_preserves_model_project_and_media_result_shapes():
     data = [
         {
             "id": "model-task",
+            "finished_at": 1714200010,
             "response": {"success": True, "data": {"id": "model", "status": "ready"}},
         },
         {
             "id": "project-task",
+            "finished_at": 1714200010,
             "response": {
                 "success": True,
                 "data": {"id": "project", "version_id": "new", "candidates": [{"id": "candidate"}]},
@@ -114,6 +120,7 @@ async def test_batch_preserves_model_project_and_media_result_shapes():
         },
         {
             "id": "midi-task",
+            "finished_at": 1714200010,
             "response": {"success": True, "data": [{"midi_url": "https://example.com/song.mid"}]},
         },
     ]
@@ -129,8 +136,13 @@ async def test_batch_preserves_model_project_and_media_result_shapes():
 
 
 @pytest.mark.parametrize("success", [False, True])
-async def test_explicit_unfinished_task_keeps_polling(success):
-    task = {"id": "running", "finished_at": None, "response": {"success": success, "data": []}}
+@pytest.mark.parametrize("timestamp", [{}, {"finished_at": None}])
+async def test_unfinished_task_keeps_polling_in_single_and_batch(success, timestamp):
+    task = {
+        "id": "running",
+        **timestamp,
+        "response": {"success": success, "data": [{"audio_url": "https://example.com/preview"}]},
+    }
     with (
         patch("tools.task_tools.client.query_task", new=AsyncMock(return_value=task)),
         patch("tools.task_tools.asyncio.sleep", new=AsyncMock()) as sleep,
@@ -139,6 +151,10 @@ async def test_explicit_unfinished_task_keeps_polling(success):
     sleep.assert_awaited_once_with(5)
     assert result["mcp_task_polling"]["should_poll"] is True
     assert result["mcp_task_polling"]["terminal_state_reached"] is False
+    with patch("tools.task_tools.client.query_task", new=AsyncMock(return_value={"items": [task]})):
+        item = json.loads(await suno_get_tasks_batch(["running"]))["items"][0]
+    assert item["mcp_task_polling"] == result["mcp_task_polling"]
+    assert item["response"] == task["response"]
 
 
 async def test_new_project_task_without_response_keeps_polling():

@@ -68,14 +68,18 @@ def _with_task_guidance(
     if not task_id:
         return payload
 
-    # Determine task state for explicit guidance
-    state = payload.get("state", "")
-    response = payload.get("response", {})
-    success = response.get("success", False) if isinstance(response, dict) else False
-    response_failed = isinstance(response, dict) and response.get("success") is False
-
-    unfinished = "finished_at" in payload and payload["finished_at"] is None
-    if success and not unfinished:
+    response = payload.get("response")
+    success = response.get("success") if isinstance(response, dict) else None
+    # The Tasks API may omit finished_at altogether while progress is available.
+    finished = payload.get("finished_at") is not None
+    state = str(payload.get("state") or "").lower()
+    failure_states = {"failed", "error", "cancelled", "canceled"}
+    # Older flat records can carry an explicit failure without a Tasks API envelope.
+    flat_failure = (
+        "finished_at" not in payload and "response" not in payload and state in failure_states
+    )
+    is_failed = flat_failure or (finished and (success is False or state in failure_states))
+    if finished and success is True and not is_failed:
         payload["mcp_task_polling"] = {
             "task_id": task_id,
             "state": "complete",
@@ -87,17 +91,10 @@ def _with_task_guidance(
             "note": "Task is complete. The final result is available in response; preserve its endpoint-specific fields.",
         }
     else:
-        is_failed = not unfinished and (
-            response_failed
-            or str(state).lower()
-            in {
-                "failed",
-                "error",
-                "cancelled",
-                "canceled",
-            }
-        )
-        effective_state = state or ("failed" if is_failed else "pending")
+        if is_failed:
+            effective_state = state if state in failure_states else "failed"
+        else:
+            effective_state = state if state in {"queued", "processing", "running"} else "pending"
         payload["mcp_task_polling"] = {
             "task_id": task_id,
             "poll_tool": poll_tool,
@@ -157,20 +154,13 @@ def format_lyrics_result(data: dict[str, Any]) -> str:
     )
 
 
+def task_result_with_guidance(data: dict[str, Any]) -> dict[str, Any]:
+    return _with_task_guidance(_label_all_stem_sets(data), "suno_get_task", "suno_get_tasks_batch")
+
+
 def format_task_result(data: dict[str, Any]) -> str:
-    """Format task query result as JSON.
-
-    Args:
-        data: API response dictionary
-
-    Returns:
-        JSON string representation of the result
-    """
-    return json.dumps(
-        _with_task_guidance(_label_all_stem_sets(data), "suno_get_task", "suno_get_tasks_batch"),
-        ensure_ascii=False,
-        indent=2,
-    )
+    """Format a single task lookup, retaining the original response and derived guidance."""
+    return json.dumps(task_result_with_guidance(data), ensure_ascii=False, indent=2)
 
 
 def format_persona_result(data: dict[str, Any]) -> str:
