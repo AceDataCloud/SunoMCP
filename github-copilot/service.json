@@ -1,7 +1,7 @@
 {
   "id": "suno",
   "package": "mcp-suno",
-  "version": "2026.10.12.1",
+  "version": "2026.12.11.0",
   "tools": [
     "suno_generate_music",
     "suno_generate_custom_music",
