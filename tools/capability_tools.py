@@ -18,7 +18,7 @@ from core.types import (
 from core.utils import format_audio_result
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Generate a song stem"}))
 async def suno_add_stem(
     audio_id: Annotated[str, Field(min_length=1, description="Source audio ID.")],
     stem_type: SunoStemType,
@@ -60,7 +60,7 @@ async def suno_add_stem(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Extract a song stem"}))
 async def suno_extract_stem(
     audio_id: Annotated[str, Field(min_length=1)],
     stem_type: SunoStemType,
@@ -81,7 +81,7 @@ async def suno_extract_stem(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Generate a sound effect"}))
 async def suno_generate_sound(
     sound: Annotated[str, Field(min_length=1, description="Description of the sound effect.")],
     sound_type: SunoSoundType,
@@ -106,7 +106,7 @@ async def suno_generate_sound(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Adjust speed"}))
 async def suno_adjust_speed(
     audio_id: Annotated[str, Field(min_length=1)],
     title: Annotated[str, Field(min_length=1, description="Title of the adjusted audio.")],

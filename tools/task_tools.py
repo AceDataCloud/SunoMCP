@@ -21,7 +21,7 @@ def _task_key(value: str) -> str:
         return value
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "Get a Suno task result"}))
 async def suno_get_task(
     task_id: Annotated[
         str,
@@ -71,7 +71,7 @@ async def suno_get_task(
     return json.dumps(formatted, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "Get multiple Suno task results"}))
 async def suno_get_tasks_batch(
     task_ids: Annotated[
         list[str],

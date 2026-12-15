@@ -12,7 +12,7 @@ from core.tool_annotations import WRITE_WITH_CALLBACK
 from core.utils import format_audio_result
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Manage a music project"}))
 async def suno_manage_project(
     request: SunoProjectRequest,
     idempotency_key: Annotated[

@@ -11,7 +11,7 @@ from core.types import DEFAULT_LYRICS_MODEL, LyricsModel
 from core.utils import format_lyrics_result
 
 
-@mcp.tool(annotations=CREATE)
+@mcp.tool(annotations=CREATE.model_copy(update={"title": "Generate lyrics"}))
 async def suno_generate_lyrics(
     prompt: Annotated[
         str,

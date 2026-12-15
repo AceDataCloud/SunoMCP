@@ -4,7 +4,7 @@ from core.server import mcp
 from core.tool_annotations import READ
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List Suno models"}))
 async def suno_list_models() -> str:
     """List the Suno song models and their input limits."""
     return """Available Suno Models:
@@ -24,7 +24,7 @@ for new requests, and use variation_category normal (default), subtle or high.
 """
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List Suno actions"}))
 async def suno_list_actions() -> str:
     """List all available Suno API actions and corresponding tools.
 
@@ -128,7 +128,7 @@ Additional operations:
 """
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "Get the lyric formatting guide"}))
 async def suno_get_lyric_format_guide() -> str:
     """Get guidance on formatting lyrics for Suno music generation.
 

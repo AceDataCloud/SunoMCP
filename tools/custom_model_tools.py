@@ -11,7 +11,7 @@ from core.tool_annotations import READ, REMOVE, WRITE_WITH_CALLBACK
 from core.types import VocalGender
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Create custom model"}))
 async def suno_create_custom_model(
     name: Annotated[
         str,
@@ -51,7 +51,7 @@ async def suno_create_custom_model(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "Get custom model"}))
 async def suno_get_custom_model(
     model_id: Annotated[
         str,
@@ -63,7 +63,7 @@ async def suno_get_custom_model(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List custom models"}))
 async def suno_list_custom_models(
     limit: Annotated[
         int,
@@ -91,7 +91,11 @@ async def suno_list_custom_models(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(
+    annotations=WRITE_WITH_CALLBACK.model_copy(
+        update={"title": "Generate music with a custom model"}
+    )
+)
 async def suno_generate_with_custom_model(
     model_id: Annotated[
         str,
@@ -154,7 +158,7 @@ async def suno_generate_with_custom_model(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=REMOVE)
+@mcp.tool(annotations=REMOVE.model_copy(update={"title": "Archive custom model"}))
 async def suno_archive_custom_model(
     model_id: Annotated[
         str,

@@ -12,7 +12,7 @@ from core.tool_annotations import CREATE, READ_PUBLIC_AUDIO, WRITE_WITH_CALLBACK
 from core.utils import format_audio_result
 
 
-@mcp.tool(annotations=CREATE)
+@mcp.tool(annotations=CREATE.model_copy(update={"title": "Export a song as MP4"}))
 async def suno_get_mp4(
     audio_id: Annotated[
         str,
@@ -38,7 +38,7 @@ async def suno_get_mp4(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=CREATE)
+@mcp.tool(annotations=CREATE.model_copy(update={"title": "Get song timing and subtitles"}))
 async def suno_get_timing(
     audio_id: Annotated[
         str,
@@ -62,7 +62,7 @@ async def suno_get_timing(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=READ_PUBLIC_AUDIO)
+@mcp.tool(annotations=READ_PUBLIC_AUDIO.model_copy(update={"title": "Check audio availability"}))
 async def suno_check_audio_availability(
     audio_id: Annotated[
         UUID | None,
@@ -85,7 +85,7 @@ async def suno_check_audio_availability(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Extract vocals"}))
 async def suno_extract_vocals(
     audio_id: Annotated[
         str,
@@ -140,7 +140,7 @@ async def suno_extract_vocals(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Export a song as WAV"}))
 async def suno_get_wav(
     audio_id: Annotated[
         str,
@@ -172,7 +172,7 @@ async def suno_get_wav(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Export a song as MP3"}))
 async def suno_get_mp3(
     audio_id: Annotated[
         str,
@@ -204,7 +204,7 @@ async def suno_get_mp3(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Export a song as MIDI"}))
 async def suno_get_midi(
     audio_id: Annotated[
         str,

@@ -18,7 +18,7 @@ from core.types import (
 from core.utils import format_audio_result
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Generate music"}))
 async def suno_generate_music(
     prompt: Annotated[
         str,
@@ -84,7 +84,11 @@ async def suno_generate_music(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(
+    annotations=WRITE_WITH_CALLBACK.model_copy(
+        update={"title": "Generate music with custom lyrics"}
+    )
+)
 async def suno_generate_custom_music(
     lyric: Annotated[
         str,
@@ -231,7 +235,7 @@ async def suno_generate_custom_music(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Extend a song"}))
 async def suno_extend_music(
     audio_id: Annotated[
         str,
@@ -301,7 +305,7 @@ async def suno_extend_music(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Create a song cover"}))
 async def suno_cover_music(
     audio_id: Annotated[
         str,
@@ -382,7 +386,7 @@ async def suno_cover_music(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Join song segments"}))
 async def suno_concat_music(
     audio_id: Annotated[
         str,
@@ -418,7 +422,9 @@ async def suno_concat_music(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(
+    annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Generate music with a persona"})
+)
 async def suno_generate_with_persona(
     audio_id: Annotated[
         str,
@@ -473,7 +479,7 @@ async def suno_generate_with_persona(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Remaster a song"}))
 async def suno_remaster_music(
     audio_id: Annotated[
         str,
@@ -518,7 +524,9 @@ async def suno_remaster_music(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(
+    annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Separate a song into stems"})
+)
 async def suno_stems_music(
     audio_id: Annotated[
         str,
@@ -553,7 +561,7 @@ async def suno_stems_music(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Replace a song section"}))
 async def suno_replace_section(
     audio_id: Annotated[
         str,
@@ -663,7 +671,7 @@ async def suno_replace_section(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Extend uploaded audio"}))
 async def suno_upload_extend(
     audio_id: Annotated[
         str,
@@ -724,7 +732,9 @@ async def suno_upload_extend(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(
+    annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Create a cover of uploaded audio"})
+)
 async def suno_upload_cover(
     audio_id: Annotated[
         str,
@@ -792,7 +802,7 @@ async def suno_upload_cover(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Create a song mashup"}))
 async def suno_mashup_music(
     mashup_audio_ids: Annotated[
         list[str],
@@ -859,7 +869,7 @@ async def suno_mashup_music(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Separate all song stems"}))
 async def suno_all_stems_music(
     audio_id: Annotated[
         str,
@@ -893,7 +903,11 @@ async def suno_all_stems_music(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(
+    annotations=WRITE_WITH_CALLBACK.model_copy(
+        update={"title": "Generate music with a vocal persona"}
+    )
+)
 async def suno_generate_with_persona_vox(
     audio_id: Annotated[
         str,
@@ -946,7 +960,11 @@ async def suno_generate_with_persona_vox(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(
+    annotations=WRITE_WITH_CALLBACK.model_copy(
+        update={"title": "Add accompaniment to uploaded audio"}
+    )
+)
 async def suno_underpainting(
     audio_id: Annotated[
         str,
@@ -1001,7 +1019,9 @@ async def suno_underpainting(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(
+    annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Add vocals to an instrumental"})
+)
 async def suno_overpainting(
     audio_id: Annotated[
         str,
@@ -1056,7 +1076,9 @@ async def suno_overpainting(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(
+    annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Add samples to uploaded audio"})
+)
 async def suno_samples_music(
     audio_id: Annotated[
         str,
@@ -1116,7 +1138,11 @@ async def suno_samples_music(
     return format_audio_result(result)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(
+    annotations=WRITE_WITH_CALLBACK.model_copy(
+        update={"title": "Generate music from audio references"}
+    )
+)
 async def suno_generate_inspo(
     audio_urls: Annotated[
         list[str],

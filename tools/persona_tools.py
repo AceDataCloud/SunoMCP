@@ -11,7 +11,7 @@ from core.tool_annotations import CREATE, READ, REMOVE
 from core.utils import format_persona_result
 
 
-@mcp.tool(annotations=CREATE)
+@mcp.tool(annotations=CREATE.model_copy(update={"title": "Create persona"}))
 async def suno_create_persona(
     audio_id: Annotated[
         str,
@@ -87,7 +87,7 @@ async def suno_create_persona(
     return format_persona_result(result)
 
 
-@mcp.tool(annotations=READ)
+@mcp.tool(annotations=READ.model_copy(update={"title": "List personas"}))
 async def suno_list_personas(
     user_id: Annotated[
         str,
@@ -124,7 +124,7 @@ async def suno_list_personas(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=REMOVE)
+@mcp.tool(annotations=REMOVE.model_copy(update={"title": "Delete persona"}))
 async def suno_delete_persona(
     persona_id: Annotated[
         str,

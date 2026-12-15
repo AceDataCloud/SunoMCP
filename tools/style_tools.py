@@ -10,7 +10,7 @@ from core.server import mcp
 from core.tool_annotations import CREATE, CREATE_FROM_URL, WRITE_WITH_CALLBACK
 
 
-@mcp.tool(annotations=CREATE)
+@mcp.tool(annotations=CREATE.model_copy(update={"title": "Refine a music style description"}))
 async def suno_optimize_style(
     prompt: Annotated[
         str,
@@ -36,7 +36,7 @@ async def suno_optimize_style(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=CREATE)
+@mcp.tool(annotations=CREATE.model_copy(update={"title": "Combine lyrics into a mashup"}))
 async def suno_mashup_lyrics(
     lyrics_a: Annotated[
         str,
@@ -68,7 +68,7 @@ async def suno_mashup_lyrics(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=WRITE_WITH_CALLBACK)
+@mcp.tool(annotations=WRITE_WITH_CALLBACK.model_copy(update={"title": "Upload audio"}))
 async def suno_upload_audio(
     audio_url: Annotated[
         str,
@@ -125,7 +125,7 @@ async def suno_upload_audio(
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
-@mcp.tool(annotations=CREATE_FROM_URL)
+@mcp.tool(annotations=CREATE_FROM_URL.model_copy(update={"title": "Create a voice persona"}))
 async def suno_create_voice(
     audio_url: Annotated[
         str,
