@@ -236,7 +236,7 @@ Preserve the optional `error.retryable` value: `true` permits a later retry with
 
 | Model             | Version | Max Duration | Features             |
 | ----------------- | ------- | ------------ | -------------------- |
-| `chirp-v6`        | V6      | API-defined  | Current v6 model     |
+| `chirp-v6`        | V6      | API-defined  | Default song model   |
 | `chirp-v6-wild`   | V6 Wild | API-defined  | v6 Wild model        |
 | `chirp-v6-mini`   | V6 Mini | API-defined  | v6 Mini model        |
 | `chirp-v6.1` | V6.1 | API-defined | Standard V6.1 generation |

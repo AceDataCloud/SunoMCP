@@ -6,6 +6,8 @@
 
 [English](https://github.com/AceDataCloud/SunoMCP/blob/main/README.md) · [首次验证](#4-先免费检查连接再决定是否生成) · [客户端接入](#客户端接入)
 
+在 `suno_generate_music` 的 `model` 参数中传入 `chirp-v6.1` 或 `chirp-v6.1-wild`。通过 `suno_list_models` 可查看当前型号。
+
 ## 1. 从官方目录找到单服务入口
 
 打开 [Suno 的官方 MCP Registry 条目](https://registry.modelcontextprotocol.io/?q=io.github.AceDataCloud%2Fmcp-suno)，确认名称为 `io.github.AceDataCloud/mcp-suno`。可直接搜索 `suno`；官方当前按名称子串搜索，显示标题不等于搜索别名。 展开条目，在 **Packages** 查看 `mcp-suno`，在 **Remotes** 查看 `https://suno.mcp.acedata.cloud/mcp`。

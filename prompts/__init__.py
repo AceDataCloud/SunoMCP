@@ -66,7 +66,7 @@ When the user wants to generate music, choose the appropriate tool based on thei
 1. Music generation is async in MCP - generation tools should return quickly with a task_id
 2. After any generate/extend/cover/remaster/stems/media conversion call, use `suno_get_task` to poll for the final result
 3. Poll until the task has a terminal response with a Boolean success field. Intermediate audio URLs may appear before the final result.
-4. The default song model is chirp-v6. Pick chirp-v6-wild for experimentation or chirp-v6-mini for fast iterations.
+4. For V6.1, pass chirp-v6.1 for standard creation or chirp-v6.1-wild for more variation. The default song model is chirp-v6.
 5. For remastering, use the source audio ID and omit model. variation_category defaults to normal; subtle and high are optional choices. A remaster result may omit model.
 """
 
