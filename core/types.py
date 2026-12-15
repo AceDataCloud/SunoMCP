@@ -9,6 +9,8 @@ SunoModel = Literal[
     "chirp-v6",
     "chirp-v6-wild",
     "chirp-v6-mini",
+    "chirp-v6.1",
+    "chirp-v6.1-wild",
     "chirp-v5-5",
     "chirp-v5",
     "chirp-v4-5-plus",

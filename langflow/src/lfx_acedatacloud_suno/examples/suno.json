@@ -178,7 +178,9 @@
                 "tool_mode": false,
                 "trace_as_metadata": true,
                 "options": [
-                  "chirp-v6"
+                  "chirp-v6",
+                  "chirp-v6.1",
+                  "chirp-v6.1-wild"
                 ],
                 "options_metadata": [],
                 "combobox": true,
@@ -288,7 +290,7 @@
             "tool_mode": false,
             "extension": "lfx-acedatacloud-suno",
             "bundle": "ace_suno",
-            "extension_version": "0.1.12",
+            "extension_version": "0.1.13",
             "namespaced_id": "ext:ace_suno:SunoGenerateComponent@official",
             "name": "SunoGenerateComponent"
           },
@@ -474,7 +476,7 @@
             "tool_mode": false,
             "extension": "lfx-acedatacloud-suno",
             "bundle": "ace_suno",
-            "extension_version": "0.1.12",
+            "extension_version": "0.1.13",
             "namespaced_id": "ext:ace_suno:SunoRetrieveTaskComponent@official",
             "name": "SunoRetrieveTaskComponent"
           },

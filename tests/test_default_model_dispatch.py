@@ -36,7 +36,9 @@ asyncio.run(main())
 """
 
 
-@pytest.mark.parametrize("model", ["chirp-v6", "chirp-v6-wild", "chirp-v5-5"])
+@pytest.mark.parametrize(
+    "model", ["chirp-v6", "chirp-v6-wild", "chirp-v6.1", "chirp-v6.1-wild", "chirp-v5-5"]
+)
 def test_configured_default_reaches_schema_and_request_without_affecting_explicit_model(model):
     env = dict(os.environ, SUNO_DEFAULT_MODEL=model)
     env.pop("ACEDATACLOUD_API_TOKEN", None)

@@ -7,7 +7,7 @@ does not install the full Ace bundle or register a chat model provider.
 Install the published package in the same Python environment as Langflow (1.12.5 or later):
 
 ```bash
-python -m pip install "lfx-acedatacloud-suno==0.1.12"
+python -m pip install "lfx-acedatacloud-suno==0.1.13"
 lfx extension list
 langflow run
 ```

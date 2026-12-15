@@ -36,7 +36,12 @@ SERVICES: dict[str, Service] = {
         "/suno/tasks",
         (
             Field("prompt", "Prompt", "multiline", required=True),
-            Field("model", "Model", default="chirp-v6", options=("chirp-v6",)),
+            Field(
+                "model",
+                "Model",
+                default="chirp-v6",
+                options=("chirp-v6", "chirp-v6.1", "chirp-v6.1-wild"),
+            ),
             Field("instrumental", "Instrumental", "bool", True),
             Field("duration", "Target duration (seconds)", "int", 10),
         ),

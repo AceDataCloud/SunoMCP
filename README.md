@@ -238,6 +238,8 @@ Preserve the optional `error.retryable` value: `true` permits a later retry with
 | `chirp-v6`        | V6      | API-defined  | Current v6 model     |
 | `chirp-v6-wild`   | V6 Wild | API-defined  | v6 Wild model        |
 | `chirp-v6-mini`   | V6 Mini | API-defined  | v6 Mini model        |
+| `chirp-v6.1` | V6.1 | API-defined | Standard V6.1 generation |
+| `chirp-v6.1-wild` | V6.1 Wild | API-defined | Explore styles and arrangements |
 
 Use V6 for new integrations. Custom creation allows up to 5000 lyric characters,
 1000 style characters and 100 title characters; simple prompts allow 500.

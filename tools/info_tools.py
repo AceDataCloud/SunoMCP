@@ -14,6 +14,8 @@ async def suno_list_models() -> str:
 | chirp-v6 | General song creation (default) |
 | chirp-v6-wild | Experimental styles and arrangements |
 | chirp-v6-mini | Fast iterations |
+| chirp-v6.1 | Clearer vocals and more control |
+| chirp-v6.1-wild | Explore different styles and arrangements |
 
 Simple prompts allow up to 500 characters. Advanced creation allows up to
 5000 characters of lyrics, 1000 for style, and 100 for a title.

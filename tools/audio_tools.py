@@ -29,7 +29,7 @@ async def suno_generate_music(
     model: Annotated[
         SunoModel,
         Field(
-            description="Suno V6 model. Use chirp-v6 for general creation, chirp-v6-wild for experimentation, or chirp-v6-mini for quick iterations."
+            description="Choose chirp-v6.1 or chirp-v6.1-wild for V6.1 generation. The default is chirp-v6."
         ),
     ] = DEFAULT_MODEL,
     instrumental: Annotated[
@@ -109,7 +109,7 @@ async def suno_generate_custom_music(
     model: Annotated[
         SunoModel,
         Field(
-            description="Suno V6 model. Use chirp-v6 for general creation, chirp-v6-wild for experimentation, or chirp-v6-mini for quick iterations."
+            description="Choose chirp-v6.1 or chirp-v6.1-wild for V6.1 generation. The default is chirp-v6."
         ),
     ] = DEFAULT_MODEL,
     instrumental: Annotated[
