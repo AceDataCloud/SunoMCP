@@ -370,7 +370,7 @@ class TestSunoClient:
         mock_instance.post.assert_awaited_once()
 
     @pytest.mark.asyncio
-    async def test_trial_concurrency_error_does_not_retry_or_block_task_polling(
+    async def test_rate_limit_error_does_not_retry_or_block_task_polling(
         self, client, mock_task_response
     ):
         response = httpx.Response(

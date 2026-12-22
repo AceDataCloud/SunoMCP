@@ -270,7 +270,7 @@ in place of supplied lyrics, plus `negative_tags`, `vocal_gender`, `weirdness`,
 
 ## Studio projects (Beta)
 
-`suno_manage_project(request=..., idempotency_key=...)` covers `create`, `retrieve`,
+`suno_manage_project(request=...)` covers `create`, `retrieve`,
 `save`, `upload`, `add_track`, `generate_track`, `replace_section`,
 `commit_candidate`, `remove_track`, and `render`. Its action-specific schema
 requires only the fields applicable to that operation.
@@ -286,10 +286,10 @@ requires only the fields applicable to that operation.
 5. Choose a candidate and explicitly commit it to a track, then render with the
    latest version. Candidate playback alone does not prove a project is renderable.
 
-Every write requires a caller-selected `idempotency_key`. Retry an uncertain
-submission with the same key and identical request, or poll its original task ID;
-never automatically generate a new key and resubmit a billable operation. On a
-version conflict, retrieve the current project and re-plan the change.
+Each write is a separate operation. If a submission times out, check the original
+`task_id` or retrieve the project before taking further action. Do not automatically
+resubmit a write. On a version conflict, retrieve the current project and re-plan
+the change.
 
 `suno_get_tasks_batch` returns full JSON task records with polling guidance,
 preserving model objects, project state/candidates, and media fields such as MIDI.

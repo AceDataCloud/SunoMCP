@@ -123,8 +123,9 @@ Additional operations:
 - suno_generate_sound: Create one-shot or loop sound effects (optional bpm/key).
 - suno_adjust_speed: Adjust speed with optional pitch preservation.
 - suno_manage_project: Create/retrieve/save/upload/add_track/generate_track/replace_section/
-  commit_candidate/remove_track/render a versioned Studio project. Every write needs a stable
-  idempotency_key. Poll accepted task IDs; generation creates candidates, not committed tracks.
+  commit_candidate/remove_track/render a versioned Studio project. Poll accepted task IDs;
+  generation creates candidates, not committed tracks. If a write times out, check the
+  original task or project instead of automatically submitting another write.
 - Custom generation supports variety/max_mode/audio_weight; custom-model generation also
   supports instrumental, lyric_prompt and advanced controls. Never enable max_mode implicitly.
 """

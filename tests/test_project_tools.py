@@ -1,4 +1,4 @@
-"""Project contracts: action schemas, idempotency headers and version preservation."""
+"""Project contracts: action schemas, request dispatch and version preservation."""
 
 import json
 from unittest.mock import AsyncMock, patch
@@ -53,28 +53,22 @@ CASES = [
 @pytest.mark.parametrize("case", CASES)
 async def test_all_project_actions_dispatch_without_losing_public_fields(case):
     arguments = {"request": case}
-    if case["action"] != "retrieve":
-        arguments["idempotency_key"] = "stable-write-key"
     with patch(
         "tools.project_tools.client.manage_project", new=AsyncMock(return_value={"task_id": "task"})
     ) as call:
         await mcp.call_tool("suno_manage_project", arguments)
     payload = call.await_args.kwargs
     assert all(payload[k] == v for k, v in case.items())
-    assert payload["idempotency_key"] == arguments.get("idempotency_key")
+    assert "idempotency_key" not in payload
     assert "async_" not in payload
     if "async" in payload:
         assert payload["async"] is True
 
 
-async def test_write_requires_explicit_idempotency_key_before_network():
-    request = TypeAdapter(SunoProjectRequest).validate_python(CASES[0])
-    with (
-        patch("tools.project_tools.client.manage_project", new=AsyncMock()) as call,
-        pytest.raises(ValueError, match="idempotency_key"),
-    ):
-        await suno_manage_project(request)
-    call.assert_not_awaited()
+async def test_project_schema_does_not_advertise_retry_key():
+    tools = await mcp.list_tools()
+    tool = next(tool for tool in tools if tool.name == "suno_manage_project")
+    assert set(tool.inputSchema["properties"]) == {"request"}
 
 
 @pytest.mark.parametrize(
@@ -109,21 +103,18 @@ async def test_completed_project_response_is_not_labeled_as_a_new_async_submissi
 
 
 @respx.mock
-async def test_client_preserves_retry_key_as_header_and_does_not_change_version():
+async def test_client_sends_project_version_without_retry_header():
     route = respx.post("https://api.test.com/suno/projects").mock(
-        return_value=httpx.Response(200, json={"task_id": "same-task"})
+        return_value=httpx.Response(202, json={"task_id": "task"})
     )
     client = SunoClient(api_token="test-token", base_url="https://api.test.com")
-    for _ in range(2):
-        await client.manage_project(
-            idempotency_key="same-key", action="render", **PROJECT, title="Mix", **{"async": True}
-        )
-    assert route.call_count == 2
-    for call in route.calls:
-        assert call.request.headers["Idempotency-Key"] == "same-key"
-        assert json.loads(call.request.content) == {
-            "action": "render",
-            **PROJECT,
-            "title": "Mix",
-            "async": True,
-        }
+    await client.manage_project(action="render", **PROJECT, title="Mix", **{"async": True})
+    assert route.call_count == 1
+    request = route.calls[0].request
+    assert "Idempotency-Key" not in request.headers
+    assert json.loads(request.content) == {
+        "action": "render",
+        **PROJECT,
+        "title": "Mix",
+        "async": True,
+    }
