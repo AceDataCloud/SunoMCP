@@ -1,4 +1,4 @@
-name: Publish container image
+name: Build and push image
 on:
   push:
     branches:
@@ -45,18 +45,5 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Publish image and record its digest
-        run: |
-          set -euo pipefail
-          meta="$RUNNER_TEMP/metadata.json"
-          docker buildx bake -f docker-compose.yaml --set 'mcp-suno.platform=linux/amd64' --push --metadata-file "$meta" mcp-suno
-          digest=$(jq -er '.["mcp-suno"]["containerimage.digest"]' "$meta")
-          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
-          jq -n --arg commit "$GITHUB_SHA" --arg tag "$BUILD_NUMBER" --arg digest "$digest" \
-            '{version:1,commit:$commit,tag:$tag,images:{"ghcr.io/acedatacloud/mcp-suno":$digest}}' > "$RUNNER_TEMP/release.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: release-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/release.json
-          if-no-files-found: error
-          retention-days: 14
+      - name: Build and push the image
+        run: docker buildx bake -f docker-compose.yaml --set 'mcp-suno.platform=linux/amd64' --push mcp-suno
