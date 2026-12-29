@@ -1,4 +1,4 @@
-name: deploy
+name: Build and push image
 on:
   push:
     branches:
@@ -17,47 +17,36 @@ on:
       - ".github/ISSUE_TEMPLATE/**"
       - 'openai/**'
       - '.github/workflows/openai-plugin.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-container-main
+  cancel-in-progress: false
+
 jobs:
-  run:
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'AceDataCloud/SunoMCP'
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
     steps:
-      - name: Generate Build Number
-        uses: einaregilsson/build-number@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          token: ${{ secrets.github_token }}
-        env:
-          ACTIONS_ALLOW_UNSECURE_COMMANDS: "true"
-
-      - name: Get Build Number
-        run: |
-          echo $BUILD_NUMBER
-
-      - name: Checkout
-        uses: actions/checkout@master
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
-      - name: Verify Docker Compose
-        run: docker compose version
-
-      - name: Docker Login
-        uses: docker/login-action@v4
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Set Kubectl
-        uses: Azure/k8s-set-context@v4
-        with:
-          kubeconfig: ${{ secrets.KUBE_CONFIG }}
-
-      - name: Build Docker images
-        run: docker compose build
-
-      - name: Push Docker images
-        run: docker compose push
-
-      - name: Deploy
-        run: sh ./deploy/run.sh
+      - name: Build and push the image
+        run: |
+          BUILD_NUMBER="$(TZ=Asia/Shanghai date +%Y%m%d).$GITHUB_RUN_NUMBER"
+          if (( GITHUB_RUN_ATTEMPT > 1 )); then BUILD_NUMBER+="-$GITHUB_RUN_ATTEMPT"; fi
+          export BUILD_NUMBER
+          docker buildx bake -f docker-compose.yaml --set 'mcp-suno.platform=linux/amd64' --push --provenance=mode=min \
+            --set "*.annotations+=index:org.opencontainers.image.revision=$GITHUB_SHA" mcp-suno
