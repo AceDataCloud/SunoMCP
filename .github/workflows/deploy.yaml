@@ -33,8 +33,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-    env:
-      BUILD_NUMBER: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -46,4 +44,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and push the image
-        run: docker buildx bake -f docker-compose.yaml --set 'mcp-suno.platform=linux/amd64' --push mcp-suno
+        run: |
+          BUILD_NUMBER="$(TZ=Asia/Shanghai date +%Y%m%d).$GITHUB_RUN_NUMBER"
+          if (( GITHUB_RUN_ATTEMPT > 1 )); then BUILD_NUMBER+="-$GITHUB_RUN_ATTEMPT"; fi
+          export BUILD_NUMBER
+          docker buildx bake -f docker-compose.yaml --set 'mcp-suno.platform=linux/amd64' --push --provenance=mode=min \
+            --set "*.annotations+=index:org.opencontainers.image.revision=$GITHUB_SHA" mcp-suno
