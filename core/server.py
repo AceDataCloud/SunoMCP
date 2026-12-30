@@ -6,6 +6,7 @@ from mcp.server.fastmcp import FastMCP
 from mcp.types import Icon
 
 from core.config import settings
+from core.exchange import ExchangeProvider, exchange_enabled
 
 # Configure logging
 logging.basicConfig(
@@ -23,17 +24,22 @@ logger = logging.getLogger(__name__)
 mcp_kwargs: dict = {"host": "0.0.0.0"}
 oauth_provider = None
 
+exchange_provider = ExchangeProvider() if exchange_enabled() else None
+
 if settings.server_url:
     from mcp.server.auth.settings import AuthSettings, ClientRegistrationOptions, RevocationOptions
     from pydantic import AnyHttpUrl
 
     from core.oauth import AceDataCloudOAuthProvider
 
-    oauth_provider = AceDataCloudOAuthProvider()
+    oauth_provider = exchange_provider or AceDataCloudOAuthProvider()
     mcp_kwargs["auth_server_provider"] = oauth_provider
     mcp_kwargs["auth"] = AuthSettings(
         issuer_url=AnyHttpUrl(settings.server_url),
-        resource_server_url=AnyHttpUrl(settings.server_url),
+        validate_token_resource=exchange_provider is not None,
+        resource_server_url=AnyHttpUrl(
+            exchange_provider.resource if exchange_provider else settings.server_url
+        ),
         client_registration_options=ClientRegistrationOptions(
             enabled=True,
             valid_scopes=["mcp:access"],
