@@ -1,5 +1,3 @@
-# Generated from shared/oauth.py by scripts/sync_oauth.py; do not edit.
-
 """OAuth 2.1 provider for AceDataCloud MCP servers.
 
 Implements the MCP SDK's OAuthAuthorizationServerProvider interface,
@@ -12,8 +10,7 @@ Flow:
 4. auth.acedata.cloud issues an authorization code, redirects to /oauth/callback
 5. MCP server exchanges code for a JWT via POST /oauth2/token (with PKCE)
 6. MCP server uses the JWT to fetch/create the user's API credential
-7. Issues the durable credential token as the OAuth access_token — the credential
-   has a bounded lifetime; clients reauthorize after expiry
+7. The active provider returns either the original key or a resource-bound MCP JWT.
 """
 
 import base64
@@ -140,12 +137,14 @@ class AceDataCloudOAuthProvider:
             jwt_token = token_data["access_token"]
 
             # Fetch user's API credential using the JWT
-            api_token = await self._get_user_credential(jwt_token)
+            api_token = await self._get_user_credential(
+                jwt_token, pending["client_id"], pending.get("resource")
+            )
             if not api_token:
                 return JSONResponse(
                     {
-                        "error": "No API credential found. Please create an API key at "
-                        "https://platform.acedata.cloud first."
+                        "error": "Could not issue a credential for this connector. "
+                        "Please reconnect. If the problem persists, contact support."
                     },
                     status_code=403,
                 )
@@ -176,7 +175,7 @@ class AceDataCloudOAuthProvider:
             return RedirectResponse(url=redirect_url, status_code=302)
 
         except Exception:
-            logger.exception("OAuth callback error")
+            logger.error("OAuth callback error")
             return JSONResponse({"error": "Internal server error"}, status_code=500)
 
     async def load_authorization_code(
@@ -199,7 +198,14 @@ class AceDataCloudOAuthProvider:
         data = await self._state.take_code(authorization_code.code)
         if not data:
             raise ValueError("Authorization code not found or already used")
-        _, api_token = data
+        return await self._issue_legacy_token(client, authorization_code, data[1])
+
+    async def _issue_legacy_token(
+        self,
+        client: OAuthClientInformationFull,
+        authorization_code: AuthorizationCode,
+        api_token: str,
+    ) -> OAuthToken:
         await self._state.clear_revoked(api_token)
 
         client_id = client.client_id or ""
@@ -266,7 +272,7 @@ class AceDataCloudOAuthProvider:
         if isinstance(token, AccessToken):
             self._access_tokens.pop(token.token, None)
             await self._state.revoke(token.token)
-        logger.info(f"Revoked token: {token.token[:8]}...")
+        logger.info("Revoked OAuth token")
 
     # --- Internal helpers ---
 
@@ -321,15 +327,21 @@ class AceDataCloudOAuthProvider:
                         return data
                     logger.error(f"Token exchange 200 but no access_token: {list(data.keys())}")
                 else:
-                    logger.error(
-                        f"OAuth token exchange failed: {response.status_code} {response.text[:200]}"
-                    )
+                    logger.error(f"OAuth token exchange failed: {response.status_code}")
         except Exception:
             logger.exception("OAuth token exchange error")
         return None
 
-    async def _get_user_credential(self, jwt_token: str) -> str | None:
-        """Get or create this Hosted MCP's dedicated Global Credential."""
+    async def _get_user_credential(
+        self,
+        jwt_token: str,
+        client_id: str = "",  # noqa: ARG002
+        resource: str | None = None,  # noqa: ARG002
+    ) -> str | None:
+        return await self._provision_credential(jwt_token, "token")
+
+    async def _provision_credential(self, jwt_token: str, field: str) -> str | None:
+        """Return only the field needed by the active OAuth provider."""
         headers = {"Authorization": f"Bearer {jwt_token}"}
         claims = self._decode_jwt_payload(jwt_token)
         user_id = str(claims.get("user_id")) if claims and claims.get("user_id") else None
@@ -348,11 +360,16 @@ class AceDataCloudOAuthProvider:
                 app_resp = await client.get(apps_url, params=apps_params, headers=headers)
 
                 application_id: str | None = None
-                if app_resp.status_code == 200:
-                    app_data = app_resp.json()
-                    items = app_data.get("items", app_data.get("results", []))
-                    if isinstance(items, list) and items:
-                        application_id = items[0].get("id")
+                if app_resp.status_code != 200:
+                    return None
+                app_data = app_resp.json()
+                items = app_data.get("items", app_data.get("results"))
+                if not isinstance(items, list):
+                    return None
+                if items:
+                    application_id = items[0].get("id")
+                    if not application_id:
+                        return None
 
                 if not application_id:
                     create_app_resp = await client.post(
@@ -362,8 +379,7 @@ class AceDataCloudOAuthProvider:
                     )
                     if create_app_resp.status_code not in (200, 201):
                         logger.error(
-                            "Failed to create Global Application: "
-                            f"{create_app_resp.status_code} {create_app_resp.text[:500]}"
+                            f"Failed to create Global Application: {create_app_resp.status_code}"
                         )
                         return None
                     application_id = create_app_resp.json().get("id")
@@ -379,17 +395,11 @@ class AceDataCloudOAuthProvider:
                     json={},
                 )
                 if cred_resp.status_code not in (200, 201):
-                    logger.error(
-                        "Failed to create OAuth MCP Credential: "
-                        f"{cred_resp.status_code} {cred_resp.text[:500]}"
-                    )
+                    logger.error(f"Failed to create OAuth MCP Credential: {cred_resp.status_code}")
                     return None
                 data = cred_resp.json()
-                token = data.get("token") if isinstance(data, dict) else None
-                if isinstance(token, str) and token:
-                    logger.info(f"Created new OAuth MCP Credential (id={data.get('id')})")
-                    return token
-                logger.error("OAuth MCP Credential response did not contain a token")
+                value = data.get(field) if isinstance(data, dict) else None
+                return value if isinstance(value, str) and value else None
         except Exception:
-            logger.exception("Managed MCP Credential provisioning failed")
-        return None
+            logger.error("Managed MCP Credential provisioning failed")
+            return None
