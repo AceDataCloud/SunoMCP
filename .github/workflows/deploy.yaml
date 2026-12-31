@@ -48,5 +48,35 @@ jobs:
           BUILD_NUMBER="$(TZ=Asia/Shanghai date +%Y%m%d).$GITHUB_RUN_NUMBER"
           if (( GITHUB_RUN_ATTEMPT > 1 )); then BUILD_NUMBER+="-$GITHUB_RUN_ATTEMPT"; fi
           export BUILD_NUMBER
-          docker buildx bake -f docker-compose.yaml --set 'mcp-suno.platform=linux/amd64' --push --provenance=mode=min \
+          docker buildx bake --metadata-file "$RUNNER_TEMP/bake.json" -f docker-compose.yaml --set 'mcp-suno.platform=linux/amd64' --push --provenance=mode=min \
             --set "*.annotations+=index:org.opencontainers.image.revision=$GITHUB_SHA" mcp-suno
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+
+      - name: Record the published Linux image
+        shell: bash
+        run: |
+          set -euo pipefail
+          image=ghcr.io/acedatacloud/mcp-suno
+          index=$(jq -er '."mcp-suno"."containerimage.digest"' "$RUNNER_TEMP/bake.json")
+          [[ $index =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
+          docker buildx imagetools inspect --raw "$image@$index" > "$RUNNER_TEMP/index.json"
+          digest=$(jq -er --arg sha "$GITHUB_SHA" '
+            select(.annotations["org.opencontainers.image.revision"] == $sha)
+            | [.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64")]
+            | select(length==1) | .[0].digest' "$RUNNER_TEMP/index.json")
+          [[ $digest =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
+          jq -n --arg repo "$GITHUB_REPOSITORY" --argjson repo_id "$GITHUB_REPOSITORY_ID" \
+            --arg source "$GITHUB_SHA" --arg workflow ".github/workflows/deploy.yaml" \
+            --argjson run "$GITHUB_RUN_ID" --argjson attempt "$GITHUB_RUN_ATTEMPT" \
+            --arg image "$image" --arg tag "$BUILD_NUMBER" --arg digest "$digest" \
+            '{repo:$repo,repo_id:$repo_id,source:$source,workflow:$workflow,run:$run,attempt:$attempt,image:$image,tag:$tag,digest:$digest}' \
+            > "$RUNNER_TEMP/release.json"
+
+      - name: Upload image metadata
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-mcp-suno-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release.json
+          if-no-files-found: error
+          retention-days: 90
