@@ -46,7 +46,7 @@ from core.oauth import AceDataCloudOAuthProvider
 
 # Auth does not push out-of-band grant changes to MCP. Gateway checks the
 # live grant on every API call, but local tools must also revalidate soon.
-CACHE_SECONDS = 60
+CACHE_SECONDS = 600
 EXPIRY_MARGIN = 5
 EXCHANGE_TIMEOUT = 10
 MCP_SCOPE = "mcp:access"
@@ -214,16 +214,23 @@ class ExchangeProvider(AceDataCloudOAuthProvider):
         self, client: OAuthClientInformationFull, params: AuthorizationParams
     ) -> str:
         redirect = str(params.redirect_uri)
+        requested_resource = str(params.resource) if params.resource else None
         if (
             not client.client_id
             or redirect not in {str(uri) for uri in client.redirect_uris or []}
             or not _redirect_allowed(redirect)
-            or params.resource not in (None, self.issuer, self.issuer + "/", self.resource)
+            or requested_resource not in (None, self.issuer, self.issuer + "/", self.resource)
             or not params.code_challenge
         ):
             raise AuthorizeError("invalid_request", "Check client, redirect URI, PKCE and resource")
         if params.scopes and params.scopes != [MCP_SCOPE]:
             raise AuthorizeError("invalid_scope")
+        # Older MCP clients omit RFC 8707's resource parameter. Bind those
+        # requests to this single-resource endpoint before storing the pending
+        # state. The credential-selection path and the MCP JWT audience then
+        # use one canonical value for both old and new clients.
+        if requested_resource != self.resource:
+            params = params.model_copy(update={"resource": self.resource})
         return await super().authorize(client, params)
 
     async def handle_callback(self, request: Request) -> JSONResponse | RedirectResponse:
@@ -502,12 +509,17 @@ class ExchangeBoundary:
         if path == "/authorize":
             return True
         # The SDK v1 token handler drops resource. Only pre-existing/legacy
-        # codes may proceed without it. Check before consuming the code.
+        # codes and newly canonicalized single-resource codes may proceed
+        # without it. Check before consuming the code.
         codes = fields.get("code", [])
         if len(codes) != 1:
             return False
         row = await self.provider._state.get_code(codes[0])
-        return row is not None and not row[1].startswith("jwt:")
+        if row is None:
+            return False
+        if not row[1].startswith("jwt:"):
+            return True
+        return values == [] and row[0].resource == self.resource
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
