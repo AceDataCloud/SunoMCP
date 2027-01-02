@@ -215,7 +215,9 @@ class SunoClient:
     ) -> dict[str, Any]:
         if (audio_id is None) == (persona_id is None):
             raise ValueError("Send exactly one of audio_id or persona_id")
-        payload = {"audio_id": audio_id} if audio_id is not None else {"persona_id": persona_id}
+        payload: dict[str, str | None] = (
+            {"audio_id": audio_id} if audio_id is not None else {"persona_id": persona_id}
+        )
         return await self.request("/suno/availability", payload)
 
     async def get_vox(self, **kwargs: Any) -> dict[str, Any]:

@@ -2,11 +2,11 @@
 
 import logging
 
-from mcp.server.fastmcp import FastMCP
 from mcp.types import Icon
 
 from core.config import settings
 from core.exchange import ExchangeProvider, exchange_enabled
+from core.telemetry import TelemetryFastMCP
 
 # Configure logging
 logging.basicConfig(
@@ -31,12 +31,13 @@ if settings.server_url:
     from pydantic import AnyHttpUrl
 
     from core.oauth import AceDataCloudOAuthProvider
+    from core.telemetry import instrument_oauth_provider
 
     oauth_provider = exchange_provider or AceDataCloudOAuthProvider()
-    mcp_kwargs["auth_server_provider"] = oauth_provider
+    mcp_kwargs["auth_server_provider"] = instrument_oauth_provider(oauth_provider)
     mcp_kwargs["auth"] = AuthSettings(
         issuer_url=AnyHttpUrl(settings.server_url),
-        validate_token_resource=exchange_provider is not None,
+        validate_token_resource=exchange_provider is not None,  # type: ignore[call-arg]
         resource_server_url=AnyHttpUrl(
             exchange_provider.resource if exchange_provider else settings.server_url
         ),
@@ -51,7 +52,7 @@ if settings.server_url:
     logger.info(f"OAuth enabled: issuer_url={settings.server_url}")
 
 # Initialize FastMCP server
-mcp = FastMCP(
+mcp = TelemetryFastMCP(
     settings.server_name,
     icons=[Icon(src="https://cdn.acedata.cloud/l3ffw7.jpg", mimeType="image/jpeg")],
     **mcp_kwargs,
